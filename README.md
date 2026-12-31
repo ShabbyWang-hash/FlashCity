@@ -4,7 +4,7 @@
 
 FlashCity builds a colored 3D mesh directly from photos and camera poses. It runs on CUDA without training, pretrained weights or input depth maps.
 
-[Quick start](docs/quick-start.md) · [CUDA source](src/) · [Benchmark protocol](benchmarks/) · [Timing comparison with FlashMVS and WishMVS](benchmarks/timing.md)
+[Quick start](docs/quick-start.md) · [CUDA source](src/) · [Benchmark protocol](benchmarks/) · [Timing comparison with FlashMVS and WishMVS](benchmarks/timing.md) · [Contact](#contact)
 
 [![A flight over MatrixCity Aerial showing vertex color and shaded geometry on the same mesh](docs/flashcity.webp)](docs/aerial.jpg)
 
@@ -66,3 +66,7 @@ Open `out/demo/mesh.ply` in a mesh viewer. See the [input guide](docs/quick-star
   url     = {https://github.com/ShabbyWang-hash/InstantMVS}
 }
 ```
+
+## Contact
+
+For questions about FlashCity or research collaborations, email Tengkai Wang at [tengkai.wang@research.uwa.edu.au](mailto:tengkai.wang@research.uwa.edu.au).
