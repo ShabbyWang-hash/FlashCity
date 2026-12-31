@@ -96,4 +96,5 @@ Open `out/demo/mesh.ply` in a mesh viewer. [Input formats and presets](docs/quic
 
 Tengkai Wang · [tengkai.wang@research.uwa.edu.au](mailto:tengkai.wang@research.uwa.edu.au)
 
+no paper, just code<br>
 all done by Astra 6.3 god
