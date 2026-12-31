@@ -86,6 +86,9 @@ Open `out/demo/mesh.ply` in a mesh viewer.
 
 ## Citation
 
+<details>
+<summary>BibTeX</summary>
+
 If you use FlashCity in your research, please cite the software with this BibTeX entry.
 
 ```bibtex
@@ -96,6 +99,8 @@ If you use FlashCity in your research, please cite the software with this BibTeX
   url     = {https://github.com/ShabbyWang-hash/FlashCity}
 }
 ```
+
+</details>
 
 ## Contact
 
