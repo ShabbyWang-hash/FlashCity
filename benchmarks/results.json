@@ -1,0 +1,84 @@
+{
+  "aerial": {
+    "dataset": "MatrixCity",
+    "scene": "aerial",
+    "images": 5621,
+    "width": 1600,
+    "height": 900,
+    "skipped": 0,
+    "input_bytes": 14620202642,
+    "sparse_observations": 0,
+    "gpu": "NVIDIA GeForce RTX 5090",
+    "process_seconds": 4.6667267717421055,
+    "engine_seconds": 4.618871157,
+    "vertices": 20014391,
+    "triangles": 38977245,
+    "mesh_sha256": "80c0f0a2f385430b3683b27780e47051d6a34b258bfd47e991f85dc2481d2c8a",
+    "image_list_sha256": "fd8a766883fe83dbdb04c70489eecd7088c4aa63b33bbfde3ed348edfb5a5a11",
+    "executable_sha256": "eae84a5ee7e9fe69d09eedd6e6751a46852878c5903eb8718de631d14112b8e0",
+    "evaluation_seed": 20260830,
+    "native": {
+      "precision": 0.74371498400617,
+      "recall": 0.9047224895781015,
+      "f1": 0.8163557097541344,
+      "tau": 0.006454705107232549,
+      "stretch": 5.0,
+      "samples": 58991636
+    },
+    "equal_count": {
+      "precision": 0.7448682665141404,
+      "recall": 0.8982646388005987,
+      "f1": 0.8144062141415027,
+      "tau": 0.006454705107232549,
+      "stretch": 5.0,
+      "samples": 30185854
+    },
+    "held_out_depth": {
+      "views": 741,
+      "reference_pixels": 953064415,
+      "valid_fraction": 0.9885848187921275,
+      "within_one_percent": 0.9530775094566929
+    }
+  },
+  "street": {
+    "dataset": "MatrixCity",
+    "scene": "street",
+    "images": 4075,
+    "width": 1000,
+    "height": 1000,
+    "skipped": 0,
+    "input_bytes": 6535772711,
+    "sparse_observations": 0,
+    "gpu": "NVIDIA GeForce RTX 5090",
+    "process_seconds": 3.014268159866333,
+    "engine_seconds": 2.94888801,
+    "vertices": 4321279,
+    "triangles": 7880503,
+    "mesh_sha256": "e336acdd64530227625de6dc0f918d772402bf359f8dafca85715d123891bba5",
+    "image_list_sha256": "ac1b592d66f0b6ecdc6cae9d03d7d2fd8c5bd39998600bc9f7227371fa5dab0d",
+    "executable_sha256": "eae84a5ee7e9fe69d09eedd6e6751a46852878c5903eb8718de631d14112b8e0",
+    "evaluation_seed": 20260830,
+    "native": {
+      "precision": 0.7669062767886562,
+      "recall": 0.7845677464163757,
+      "f1": 0.7756364854239447,
+      "tau": 0.6286713457354787,
+      "stretch": 5.0,
+      "samples": 12201782
+    },
+    "equal_count": {
+      "precision": 0.7682799838189813,
+      "recall": 0.78411487499835,
+      "f1": 0.7761166690991226,
+      "tau": 0.6286713457354787,
+      "stretch": 5.0,
+      "samples": 9834414
+    },
+    "held_out_depth": {
+      "views": 495,
+      "reference_pixels": 390183932,
+      "valid_fraction": 0.6701309524965267,
+      "within_one_percent": 0.45898586362085253
+    }
+  }
+}
