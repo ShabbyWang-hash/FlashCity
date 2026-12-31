@@ -82,6 +82,8 @@ Open `out/demo/mesh.ply` in a mesh viewer. [Input formats and presets](docs/quic
 
 ## Citation
 
+If you use FlashCity in your research, please cite the software with this BibTeX entry.
+
 ```bibtex
 @misc{wang2026flashcity,
   author  = {Wang, Tengkai},
@@ -94,7 +96,7 @@ Open `out/demo/mesh.ply` in a mesh viewer. [Input formats and presets](docs/quic
 
 ## Contact
 
-Tengkai Wang · [tengkai.wang@research.uwa.edu.au](mailto:tengkai.wang@research.uwa.edu.au)
+For questions or collaboration, contact Tengkai Wang at [tengkai.wang@research.uwa.edu.au](mailto:tengkai.wang@research.uwa.edu.au).
 
 no paper, just code<br>
 all done by Astra 6.3 god
