@@ -1,4 +1,4 @@
-# FlashCity
+# FlashCity: Reconstructing City-Scale Surfaces in Seconds
 
 **5,621 calibrated images → 38.98 million triangles in 4.67 seconds** on one RTX 5090.
 
@@ -66,7 +66,7 @@ Open `out/demo/mesh.ply` in a mesh viewer. [Other input formats](docs/quick-star
 ```bibtex
 @misc{wang2026flashcity,
   author  = {Wang, Tengkai},
-  title   = {{FlashCity}: Training-Free City-Scale Mesh Reconstruction on {CUDA}},
+  title   = {{FlashCity}: Reconstructing City-Scale Surfaces in Seconds},
   year    = {2026},
   version = {Git revision cd879f0},
   url     = {https://github.com/ShabbyWang-hash/FlashCity}
