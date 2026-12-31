@@ -49,6 +49,17 @@ Use a different output directory for each command. The first command checks cali
 
 Use `--images FOLDER` to change the image directory. The positional form defaults to `city`. The `--input ... --out ...` form defaults to manual settings. Pass a preset explicitly when experimenting. `--hold 0` selects all views. The `city` and `large` presets need at least 25 selected views for their default neighbor checks. New captures need sufficient overlap and a depth range consistent with the camera layout. The engine interprets `--zmin`, `--zmax` and `--voxel` relative to scene scale.
 
+## Run the current pipeline
+
+Build once from the current source. The `--pipeline shared` option uses the `large` preset for both MatrixCity scenes and `city` for all three GauU-Scene captures. Within a dataset, only the input paths change. The runner reads the image folder from the [scene record](../benchmarks/results.json). Pass `--images` to override it.
+
+```bash
+python3 benchmarks/run.py aerial /data/aerial out/aerial-graph --pipeline shared --inspect --check
+python3 benchmarks/run.py residence /data/residence out/residence-new --pipeline shared
+```
+
+In this mode, `--check` verifies the calibration files and selected view list. A full run prints the new mesh hash for independent evaluation. The default `--pipeline recorded` mode uses the settings below.
+
 ## Replay a recorded run
 
 The [benchmark runner](../benchmarks/run.py) takes a scene key, a prepared input directory and a new output directory. The recipes preserve the recorded argument order, including repeated options where later values take precedence.

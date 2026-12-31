@@ -1,18 +1,44 @@
-# FlashCity: Reconstructing City-Scale Surfaces in Seconds
+<h1 align="center">FlashCity</h1>
 
-**5,621 calibrated images → 38.98 million triangles in 4.67 seconds** on one RTX 5090.
+<p align="center">
+  <strong>Reconstructing City-Scale Surfaces in Seconds</strong>
+</p>
 
-FlashCity builds a colored city mesh from photos and camera poses on CUDA. No training, pretrained weights or input depth maps are required.
+<p align="center">
+  <a href="#quick-start">Quick start</a> &nbsp;·&nbsp;
+  <a href="#results">Results</a> &nbsp;·&nbsp;
+  <a href="docs/engine.md">Method</a> &nbsp;·&nbsp;
+  <a href="src/">CUDA source</a> &nbsp;·&nbsp;
+  <a href="#citation">Citation</a>
+</p>
 
-[Quick start](#quick-start) · [CUDA source](src/) · [Benchmarks](benchmarks/) · [Citation](#citation) · [Contact](#contact)
+<p align="center">
+  <a href="docs/engine.md#matrixcity-aerial-in-467-seconds">
+    <picture>
+      <source media="(max-width: 600px)" srcset="docs/aerial-pipeline-mobile.svg">
+      <img src="docs/aerial-pipeline.svg" width="100%" alt="MatrixCity Aerial on one RTX 5090. From 5,621 photos to 38.98 million triangles in 4.67 s. Input 2.640 s, MVS depth 1.441 s, depth fusion 0.282 s, meshing 0.050 s, PLY export 0.178 s and other process time 0.076 s.">
+    </picture>
+  </a>
+</p>
 
-[![MatrixCity Aerial flyover switching between vertex colors and shaded geometry](docs/flashcity.webp)](docs/aerial.jpg)
+<p align="center">
+  <a href="docs/aerial.jpg"><img src="docs/flashcity.webp" width="100%" alt="A flight over the reconstructed MatrixCity skyline, switching between vertex colors and shaded geometry"></a><br>
+  <sub>MatrixCity Aerial &nbsp;·&nbsp; <a href="docs/aerial.jpg">Full resolution</a> &nbsp;·&nbsp; <a href="docs/engine.md#matrixcity-aerial-in-467-seconds">Stage timings</a></sub>
+</p>
 
-*MatrixCity Aerial · One mesh, shown with vertex colors and with neutral shading. [Full-resolution view](docs/aerial.jpg)*
+## Drone flyovers
 
-## Reconstruction time and mesh F1
+FlashCity turns calibrated photos into colored 3D meshes in seconds. The moving divider reveals the geometry beneath the vertex colors.
 
-Each result shows **time · F1**. FlashCity measures process launch through mesh export. The papers report training time on different hardware and use their own evaluation protocols. A dash marks an unreported time.
+| Russian Building | Modern Building | Residence |
+|:---:|:---:|:---:|
+| [![Lakeside campus and towers](docs/russian.webp)](docs/russian.webp) | [![Stepped rooftops around an open courtyard](docs/modern.webp)](docs/modern.webp) | [![Residential blocks and a street junction beside the sports court](docs/residence.webp)](docs/residence.webp) |
+
+<p align="center"><sub>GauU-Scene &nbsp;·&nbsp; <a href="gallery/">Camera paths and renderer</a></sub></p>
+
+## Results
+
+**Time · mesh F1** on five scenes. FlashCity times include image loading through mesh export. The other methods report training time.
 
 | Scene | Images | [FlashCity](benchmarks/results.json) | [MetroGS](https://openaccess.thecvf.com/content/CVPR2026/supplemental/Chen_MetroGS_Efficient_and_CVPR_2026_supplemental.pdf#page=1) | [CityGaussianV2](https://dekuliutesla.github.io/CityGaussianV2/static/paper/CityGaussianV2.pdf#page=16) |
 |:---|---:|---:|---:|---:|
@@ -23,7 +49,7 @@ Each result shows **time · F1**. FlashCity measures process launch through mesh
 | Residence | 958 | **2.28 s · 75.21%** | 156 min · 49.4% | 181 min · 46.5% |
 
 <details>
-<summary>Seven more methods, paper links and per-scene results</summary>
+<summary>More comparisons · CityGaussian, CityGS-X, UrbanGS, TwinScape-GS, 2DGS, GOF and SuGaR</summary>
 
 | Method | Aerial | Street | Russian Building | Modern Building | Residence |
 |:---|---:|---:|---:|---:|---:|
@@ -40,15 +66,7 @@ Times appear only where the source pairs them with the score. A dash marks a mis
 
 </details>
 
-FlashCity scores refer to the [archived builds](benchmarks/README.md#source-versions). The current engine produces different MatrixCity meshes. [Timing sources](benchmarks/timing.md#city-scale-meshes) · [Replay the five runs](docs/quick-start.md#replay-a-recorded-run)
-
-## GauU-Scene flyovers
-
-| Russian Building | Modern Building | Residence |
-|:---:|:---:|:---:|
-| [![Campus towers beside a lake](docs/russian.webp)](docs/russian.webp) | [![Courtyard and stepped rooftops](docs/modern.webp)](docs/modern.webp) | [![Apartment towers, streets and low-rise blocks viewed from above](docs/residence.webp)](docs/residence.webp) |
-
-All three GauU-Scene reconstructions use [one configuration](configs/gauu.json). The [camera paths and renderer](gallery/) show the scored meshes without changing their geometry.
+[Benchmark data](benchmarks/) · [Hardware and timing](benchmarks/timing.md#city-scale-meshes) · [Replay the results](docs/quick-start.md#replay-a-recorded-run)
 
 ## Quick start
 
@@ -59,7 +77,7 @@ bash build.sh
 ./build/flashcity /path/to/scene out/demo --preset large
 ```
 
-Open `out/demo/mesh.ply` in a mesh viewer. [Other input formats](docs/quick-start.md#inputs) · [How it works](docs/engine.md)
+Open `out/demo/mesh.ply` in a mesh viewer. [Input formats and presets](docs/quick-start.md#inputs)
 
 ## Citation
 

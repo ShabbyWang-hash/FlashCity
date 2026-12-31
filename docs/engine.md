@@ -14,6 +14,21 @@ Once image names and intrinsics are available, [the engine](../src/main.cu) star
 
 The [output path](../src/output.cuh) packs mesh data on the GPU. Separate workers can write independent file ranges while subsequent data is transferred. The benchmark recipes select mapped output and specify the number of writers. All writers finish before the final file rename.
 
+## MatrixCity Aerial in 4.67 seconds
+
+The [Aerial run](../benchmarks/results.json) used 5,621 calibrated PNGs. FlashCity estimated depth from the photographs, fused the depth maps and wrote a colored mesh with 38,977,245 triangles. The elapsed time was 4.6667 seconds from process launch to exit.
+
+| Stage | Time | Included work |
+|:---|---:|:---|
+| Input | 2.640 s | Read the camera model, select views, wait for the images and initialize CUDA data. |
+| Multi-view stereo | 1.441 s | Build the image pyramid, estimate depth with PatchMatch, check agreement across views and propagate local planes. |
+| Depth fusion | 0.282 s | Allocate sparse blocks, estimate local surfaces, test visibility and build the surface field. |
+| Meshing | 0.050 s | Extract triangles with marching cubes, filter connected components and refine the surface. |
+| PLY export | 0.178 s | Pack vertex colors and geometry and write the file. |
+| Other process time | 0.076 s | Time outside the named counters, including process startup and exit. |
+
+Fusion and meshing together took **0.332 s**. The input row counts only the part of image loading left after camera processing. The full 2.627 s image task overlaps that work.
+
 ## Recorded timings
 
 These counters come from the five [recorded builds](../benchmarks/README.md#source-versions). The photo task runs concurrently with camera processing. The wait column measures time still spent waiting for images once camera work is ready. Adding these two columns would double-count part of the same work.

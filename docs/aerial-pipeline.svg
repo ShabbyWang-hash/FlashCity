@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 296" role="img" aria-labelledby="title desc">
+  <title id="title">MatrixCity Aerial on one RTX 5090 in 4.67 seconds</title>
+  <desc id="desc">From 5,621 calibrated images to 38,977,245 triangles. Load inputs 2.640 s, MVS depth 1.441 s, Depth fusion 0.282 s, Meshing 0.050 s, PLY export 0.178 s, other process time 0.076 s. Bar widths show the share of elapsed time.</desc>
+  <defs>
+    <clipPath id="timeline"><rect x="36" y="228" width="928" height="10" rx="5"/></clipPath>
+    <path id="arrow" d="M-49 0H49M42-6 49 0 42 6" stroke="#5b748e" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  </defs>
+  <rect width="1000" height="296" rx="17" fill="#101d2e"/>
+  <g font-family="Arial, Helvetica, sans-serif" fill="#f6f9ff">
+    <g font-size="30" font-weight="bold">
+      <text x="36" y="49">5,621 photos</text>
+      <path d="M246 39H284M275 31 284 39 275 47" stroke="#a6bbd1" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="306" y="49">38.98M triangles</text>
+      <text x="964" y="49" text-anchor="end" fill="#e2efff">4.67 s total</text>
+    </g>
+    <path d="M36 70H964" stroke="#314359"/>
+    <g text-anchor="middle">
+      <g transform="translate(110 114)" color="#80bcff">
+        <g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
+          <path d="M-21 10V-16H13 M-14 -9H21V17H-14Z"/>
+          <path d="m-14 10 10-10 8 8 5-4 12 10v3h-35z" fill="currentColor" fill-opacity=".22"/>
+          <circle cx="12" cy="-2" r="2.7" fill="currentColor" stroke="none"/>
+        </g>
+        <text y="53" font-size="22" font-weight="bold">Load inputs</text>
+        <text y="89" font-size="30" font-weight="bold" fill="currentColor">2.640 s</text>
+      </g>
+      <use href="#arrow" x="207.5" y="114"/>
+      <g transform="translate(305 114)" color="#52e0ca">
+        <g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
+          <path d="m-18 10 18-26 18 26M-10 11 0-16l10 27" stroke-width="1.8"/>
+          <circle cx="0" cy="-16" r="3" fill="currentColor"/>
+          <path d="m-22 9 14 4-2 8-14-4ZM22 9 8 13l2 8 14-4Z" fill="currentColor" fill-opacity=".20"/>
+        </g>
+        <text y="53" font-size="22" font-weight="bold">MVS depth</text>
+        <text y="89" font-size="30" font-weight="bold" fill="currentColor">1.441 s</text>
+      </g>
+      <use href="#arrow" x="402.5" y="114"/>
+      <g transform="translate(500 114)" color="#b5a1ff">
+        <g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
+          <path d="M-22 9 0 21 22 9M-22 0 0 12 22 0"/>
+          <path d="M-22-9 0-21 22-9 0 3Z" fill="currentColor" fill-opacity=".22"/>
+          <path d="m-10-15 20 12M10-15-10-3" stroke-width="1.6"/>
+        </g>
+        <text y="53" font-size="22" font-weight="bold">Depth fusion</text>
+        <text y="89" font-size="30" font-weight="bold" fill="currentColor">0.282 s</text>
+      </g>
+      <use href="#arrow" x="597.5" y="114"/>
+      <g transform="translate(695 114)" color="#ffc571">
+        <g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
+          <path d="M-22 8-12-11 6-18 22-3 14 14-6 19Z" fill="currentColor" fill-opacity=".15"/>
+          <path d="M-22 8 1 0-12-11-6 19 1 0 6-18M14 14 1 0 22-3" stroke-width="1.8"/>
+          <circle cx="1" cy="0" r="2.2" fill="currentColor"/>
+        </g>
+        <text y="53" font-size="22" font-weight="bold">Meshing</text>
+        <text y="89" font-size="30" font-weight="bold" fill="currentColor">0.050 s</text>
+      </g>
+      <use href="#arrow" x="792.5" y="114"/>
+      <g transform="translate(890 114)" color="#ff97a7">
+        <g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
+          <path d="M-15-20H5L16-9V20H-15Z" fill="currentColor" fill-opacity=".09"/>
+          <path d="M5-20V-9H16M0-3V12M-6 6 0 12 6 6"/>
+        </g>
+        <text y="53" font-size="22" font-weight="bold">PLY export</text>
+        <text y="89" font-size="30" font-weight="bold" fill="currentColor">0.178 s</text>
+      </g>
+    </g>
+    <g clip-path="url(#timeline)">
+      <rect x="36.00" y="228" width="525.05" height="10" fill="#80bcff"/>
+      <rect x="561.05" y="228" width="286.55" height="10" fill="#52e0ca"/>
+      <rect x="847.60" y="228" width="56.02" height="10" fill="#b5a1ff"/>
+      <rect x="903.62" y="228" width="9.96" height="10" fill="#ffc571"/>
+      <rect x="913.58" y="228" width="35.36" height="10" fill="#ff97a7"/>
+      <rect x="948.94" y="228" width="15.06" height="10" fill="#a0aec2"/>
+    </g>
+    <g font-size="19" fill="#c0cfe1">
+      <text x="36" y="272">MatrixCity Aerial · 1 × RTX 5090</text>
+      <rect x="700" y="259" width="13" height="13" rx="3" fill="#a0aec2"/>
+      <text x="726" y="272">Other process time · 0.076 s</text>
+    </g>
+  </g>
+</svg>

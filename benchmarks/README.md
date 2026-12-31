@@ -1,6 +1,18 @@
 # FlashCity benchmarks
 
-[FlashCity](../README.md) uses camera frusta to select neighboring views, estimates depth with multiscale PatchMatch, checks agreement across views and extracts a triangle mesh from a sparse oriented surface field. Both MatrixCity runs used one GeForce RTX 5090 and the same engine binary with separate settings for aerial and street-level views.
+[FlashCity](../README.md) uses camera frusta to select neighboring views, estimates depth with multiscale PatchMatch, checks agreement across views and extracts a triangle mesh from a sparse oriented surface field. It computes depth from the calibrated images. All five runs used one GeForce RTX 5090.
+
+## Pipeline settings
+
+The five scored meshes share the reconstruction stages above. The [run records](results.json) identify two engine builds and three sets of options.
+
+| Scene | Build | Matching and geometric checks |
+|:---|:---|:---|
+| [Aerial](../configs/aerial.json) | A33 | Six source views at the coarse level, 28 initial plane hypotheses and 18 check views. Local plane propagation recovers gaps. |
+| [Street](../configs/street.json) | A33 | Eight source views at the coarse level, 36 initial plane hypotheses and 24 check views. Stereo observations constrain the ground plane. |
+| [Russian Building, Modern Building and Residence](../configs/gauu.json) | A66 | All three use the same settings for sparse tracks, fine matching, peer voting and local plane propagation. |
+
+Use [the current pipeline](../docs/quick-start.md#run-the-current-pipeline) to run one build with a preset per dataset. Use [the archived builds](#source-versions) to reproduce the table on the homepage.
 
 ## Input and timing
 

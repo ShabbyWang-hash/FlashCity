@@ -73,7 +73,8 @@
     "calibration_sha256": {
       "cameras.bin": "c16791c2d5e7e4bca7e6a7165438fd3ec9906276799d7720bf3d027306e533bc",
       "images.bin": "978dbd69ac5fd8e188a783162b3e05c8c8183c3d748e33a262dd86ca5995abfc"
-    }
+    },
+    "image_folder": "images_1.2"
   },
   "street": {
     "dataset": "MatrixCity",
@@ -149,7 +150,8 @@
     "calibration_sha256": {
       "cameras.bin": "b41b10e9d14878d48ca205abe4c378d3d47d8d8abbba53720b30acccac55e562",
       "images.bin": "eb62018c14b916bae4c440e66da89df83f887e066337a1736f648ea7a091b67d"
-    }
+    },
+    "image_folder": "images"
   },
   "russian": {
     "dataset": "GauU-Scene",
@@ -234,7 +236,8 @@
       "cameras.bin": "24d96b2e83f6b30946d64e2ed250061fb332127164c2eddd29dbfc9dfa4c407a",
       "images.bin": "55398eedd7c5e90ece10effb1ad51f46e0c666f718d6fc60f9e2a9d8fdc4df8a",
       "points3D.bin": "f2f969d0ff414cfb966759050b777c418b741f73e02977f6586e97c2bdf39ca8"
-    }
+    },
+    "image_folder": "images_3.4175"
   },
   "modern": {
     "dataset": "GauU-Scene",
@@ -319,7 +322,8 @@
       "cameras.bin": "433e8f643ca8f2e6ada571484c4bed0aec87d32d62f1fde639e905d3357ae287",
       "images.bin": "9fa95f6f2ec2a06a1ac5e2f816f3a0661e6f54b8df2b5dc88b464b3dfcfd7c71",
       "points3D.bin": "48db793db821d0aa43ef0d8e394d636b626b2dc1cefc873ebcb5d215c3558ffd"
-    }
+    },
+    "image_folder": "images_3.4175"
   },
   "residence": {
     "dataset": "GauU-Scene",
@@ -404,6 +408,7 @@
       "cameras.bin": "d24925ae60d61b93aa968aeed2a07d4d7304a4b62094638e72cb4eac546b681d",
       "images.bin": "d80de693a885fbc8e7d1a28d5a0f1634ec53e273b92e40d15e6d4399a4d46eb1",
       "points3D.bin": "3b5c1fe8395531824b62561e86b15896c8cc28f2bd60f007500ce3bf1b7418d8"
-    }
+    },
+    "image_folder": "images_3.4175"
   }
 }

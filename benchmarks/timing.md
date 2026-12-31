@@ -4,7 +4,7 @@
 
 ## City-scale meshes
 
-The [homepage](../README.md#reconstruction-time-and-mesh-f1) pairs a time with an F1 score only when both appear in the same experiment. Standalone percentages are mesh F1. The image counts are FlashCity inputs. The other columns use the authors’ published measurements, with their own splits, image sizes and training budgets. We did not time the other methods locally.
+The [homepage](../README.md#results) pairs a time with an F1 score only when both appear in the same experiment. Standalone percentages are mesh F1. The image counts are FlashCity inputs. The other columns use the authors’ published measurements, with their own splits, image sizes and training budgets. We did not time the other methods locally.
 
 | Report | Hardware | Scope |
 |:---|:---|:---|

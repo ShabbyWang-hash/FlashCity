@@ -43,6 +43,7 @@ struct World {
     I *F;
     vector<V> C, N;
     int n = 0, m = 0;
+    size_t primaryRays = 0, missedRays = 0;
     World(const char *file) {
         ifstream f(file, ios::binary);
         string line;
@@ -189,7 +190,11 @@ struct World {
                     p[i] = vec(210, 250, 110);
             }
         }
-// Attenuate local depth discontinuities before the supersampling resolve.
+        // Measure coverage at the same subpixel positions used for rendering.
+        primaryRays += depth.total();
+        missedRays += depth.total() - countNonZero(depth);
+
+        // Attenuate local depth discontinuities before the supersampling resolve.
 #pragma omp parallel for schedule(dynamic, 8)
         for (int j = 0; j < H; ++j) {
             for (int i = 0; i < W; i++) {
@@ -274,6 +279,8 @@ int main(int argc, char **argv) try {
     dest.exceptions(ios::badbit | ios::failbit);
     dest.write((const char *)data.bytes, data.size);
     dest.close();
+    cerr << "Camera rays missing the mesh: " << world.missedRays << "/" << world.primaryRays
+         << " (" << 100.0 * world.missedRays / world.primaryRays << "%)\n";
     cerr << frames << " frames " << data.size << " bytes\n";
     WebPDataClear(&data);
 } catch (const exception &e) {
