@@ -1,8 +1,8 @@
 <h1 align="center">FlashCity</h1>
 
 <p align="center">
-  FlashCity reconstructs a <strong>city-scale mesh from 5,621 calibrated photos in 4.79 seconds</strong><br>
-  on one RTX 5090, with <strong>81.55% mesh F1</strong> on MatrixCity Aerial.
+  FlashCity can reconstruct <strong>city-scale meshes</strong> from thousands of calibrated photos<br>
+  in a few seconds on a single consumer GPU.
 </p>
 
 <p align="center">
@@ -27,7 +27,7 @@
 
 ## Drone flyovers
 
-The moving divider reveals the geometry beneath the vertex colors. Each flight uses the mesh scored below.
+FlashCity turns calibrated photos into colored 3D meshes in seconds. The moving divider reveals the geometry beneath the vertex colors.
 
 | Russian Building | Modern Building | Residence |
 |:---:|:---:|:---:|
@@ -37,7 +37,7 @@ The moving divider reveals the geometry beneath the vertex colors. Each flight u
 
 ## Results
 
-We used one FlashCity build on a single RTX 5090 for all five scenes. Each cell shows **time · mesh F1**. FlashCity times cover launch through mesh export and exit, using the median of three runs. The other methods report training time.
+**Time · mesh F1** on five scenes. FlashCity times include image loading through mesh export. The other methods report training time.
 
 | Scene | Images | FlashCity | MetroGS | CityGaussianV2 |
 |:---|---:|---:|---:|---:|
