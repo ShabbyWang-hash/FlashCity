@@ -123,7 +123,7 @@ If you use FlashCity in your research, please cite the software with this BibTeX
 
 ```bibtex
 @misc{wang2026flashcity,
-  author  = {Wang, Tengkai},
+  author  = {Wang, Tengkai and {Astra 6.3}},
   title   = {{FlashCity}: Reconstructing City-Scale Surfaces in Seconds},
   year    = {2026},
   version = {Git revision cd879f0},
