@@ -4,6 +4,8 @@ Each animation uses the vertex colors and triangles from one scored PLY. The cam
 
 The renderer averages the shading normals over adjacent vertices, adjusts exposure and saturation, adds depth shading and downsamples a 2× supersampled image. It leaves positions, connectivity and holes unchanged. Rendering time is separate from reconstruction.
 
+The [Residence camera path](residence.camera) looks down across the apartment towers and adjoining streets so the same frame shows the façades, rooflines and the surrounding city blocks.
+
 ## Build and run
 
 Install a C++17 compiler with OpenMP, Embree 3, OpenCV 4, libwebp and libwebpmux. Run these commands from the repository root after [reconstructing the three scenes](../docs/quick-start.md#replay-a-recorded-run).

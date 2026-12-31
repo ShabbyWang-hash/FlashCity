@@ -2,7 +2,34 @@
 
 [FlashCity](../README.md) takes **1.40–2.28 s** for the three real drone captures and **3.01–4.67 s** for the two MatrixCity scenes. Each run starts with calibrated photos and ends with a colored triangle mesh.
 
-## Published times
+## City-scale meshes
+
+The [homepage](../README.md#reconstruction-time-and-mesh-f1) pairs a time with an F1 score only when both appear in the same experiment. Standalone percentages are mesh F1. The image counts are FlashCity inputs. The other columns use the authors’ published measurements, with their own splits, image sizes and training budgets. We did not time the other methods locally.
+
+| Report | Hardware | Scope |
+|:---|:---|:---|
+| [FlashCity records](results.json) | 1 × RTX 5090 | Fresh process, including image decoding, reconstruction and colored PLY export |
+| [MetroGS supplement, Tables 1–2](https://openaccess.thecvf.com/content/CVPR2026/supplemental/Chen_MetroGS_Efficient_and_CVPR_2026_supplemental.pdf#page=1) | 4 × RTX 3090 | Training on three GauU-Scene captures and MatrixCity Aerial, including the CityGS-X Aerial comparison |
+| [CityGaussianV2, Table 4](https://dekuliutesla.github.io/CityGaussianV2/static/paper/CityGaussianV2.pdf#page=16) | 8 × A100 | Training for CityGaussianV2 and CityGaussian on all five scenes |
+| [UrbanGS, Tables 2 and E](https://openreview.net/pdf?id=L3utaw6SD9#page=20) | 8 × RTX A5000 | Russian Building training, 8 blocks on 8 GPUs |
+
+FlashCity starts from calibrated images. Its [evaluation](README.md#surface-quality) uses ICP alignment on MatrixCity and fixed registration on GauU-Scene. Sampling density, registration, crop and distance threshold affect F1. The published comparisons do not share a single evaluator or timing boundary with FlashCity, so we do not compute a speedup from these columns.
+
+### Where the numbers differ
+
+The [MetroGS efficiency study](https://arxiv.org/pdf/2511.19172#page=13) also ran CityGaussianV2 on the same four RTX 3090 GPUs. Its full-run rows below complement the original eight-A100 results on the homepage. The study also reports shorter intermediate runs at 30,000 iterations. We use the completed runs.
+
+| GauU-Scene | MetroGS training · F1 | CityGaussianV2 training · F1 |
+|:---|---:|---:|
+| Russian Building | 106 min · 58.5% | 363 min · 54.2% |
+| Modern Building | 149 min · 52.4% | 332 min · 49.2% |
+| Residence | 156 min · 49.4% | 311 min · 46.6% |
+
+For Street, [MetroGS Table 2](https://arxiv.org/pdf/2511.19172#page=6) reports 60.7% F1. We found no paired Street time in its efficiency tables. [TwinScape-GS Tables 1–2](https://arxiv.org/pdf/2611.39665#page=6) report 66.2% for MetroGS on Street and 55.6% and 50.3% for CityGaussianV2 on Aerial and Street. These are separate evaluations. We keep each score with its source and mark missing times explicitly in the main table.
+
+The expanded table uses [TwinScape-GS Tables 1–2](https://arxiv.org/pdf/2611.39665#page=6) for TwinScape-GS, SuGaR, GOF, 2DGS, the CityGS-X GauU-Scene scores and its Street memory failure. [UrbanGS Table 2](https://arxiv.org/abs/2602.02089) supplies the other two UrbanGS scores. Its two missing MatrixCity cells mean that those data are absent from the cited comparison.
+
+## Point clouds on Mip-NeRF 360
 
 | Project | Dataset | Views per scene | Resolution | GPU | Time per scene | Output |
 |:---|:---|---:|:---|:---|---:|:---|

@@ -2,58 +2,64 @@
 
 **5,621 calibrated images → 38.98 million triangles in 4.67 seconds** on one RTX 5090.
 
-FlashCity builds a colored 3D mesh directly from photos and camera poses. It runs on CUDA without training, pretrained weights or input depth maps.
+FlashCity builds a colored city mesh from photos and camera poses on CUDA. No training, pretrained weights or input depth maps are required.
 
-[Quick start](docs/quick-start.md) · [CUDA source](src/) · [Benchmark protocol](benchmarks/) · [Timing comparison with FlashMVS and WishMVS](benchmarks/timing.md) · [Citation](#citation) · [Contact](#contact)
+[Quick start](#quick-start) · [CUDA source](src/) · [Benchmarks](benchmarks/) · [Citation](#citation) · [Contact](#contact)
 
-[![A flight over MatrixCity Aerial showing vertex color and shaded geometry on the same mesh](docs/flashcity.webp)](docs/aerial.jpg)
+[![MatrixCity Aerial flyover switching between vertex colors and shaded geometry](docs/flashcity.webp)](docs/aerial.jpg)
 
-*MatrixCity Aerial · The moving divider reveals the geometry beneath the vertex colors. [Open the full-resolution still](docs/aerial.jpg).*
+*MatrixCity Aerial · One mesh, shown with vertex colors and with neutral shading. [Full-resolution view](docs/aerial.jpg)*
 
-## MatrixCity
+## Reconstruction time and mesh F1
 
-| Scene | Input images | Time | Triangles | Mesh F1 |
+Each result shows **time · F1**. FlashCity measures process launch through mesh export. The papers report training time on different hardware and use their own evaluation protocols. A dash marks an unreported time.
+
+| Scene | Images | [FlashCity](benchmarks/results.json) | [MetroGS](https://openaccess.thecvf.com/content/CVPR2026/supplemental/Chen_MetroGS_Efficient_and_CVPR_2026_supplemental.pdf#page=1) | [CityGaussianV2](https://dekuliutesla.github.io/CityGaussianV2/static/paper/CityGaussianV2.pdf#page=16) |
 |:---|---:|---:|---:|---:|
-| Aerial | 5,621 × 1600 × 900 | **4.67 s** | 38,977,245 | **81.64%** |
-| Street | 4,075 × 1000 × 1000 | **3.01 s** | 7,880,503 | **77.56%** |
+| Aerial | 5,621 | **4.67 s · 81.64%** | 415 min · 67.7% | 181 min · 49.2% |
+| Street | 4,075 | **3.01 s · 77.56%** | — · [60.7%](https://arxiv.org/pdf/2511.19172#page=6) | 149 min · 49.9% |
+| Russian Building | 500 | **1.40 s · 74.35%** | 106 min · 58.5% | 177 min · 53.7% |
+| Modern Building | 633 | **1.68 s · 71.73%** | 149 min · 52.4% | 185 min · 48.9% |
+| Residence | 958 | **2.28 s · 75.21%** | 156 min · 49.4% | 181 min · 46.5% |
 
-## GauU-Scene
+<details>
+<summary>Seven more methods, paper links and per-scene results</summary>
 
-Three real drone captures, reconstructed with [one shared configuration](configs/gauu.json).
+| Method | Aerial | Street | Russian Building | Modern Building | Residence |
+|:---|---:|---:|---:|---:|---:|
+| [FlashCity](benchmarks/results.json) | **4.67 s · 81.64%** | **3.01 s · 77.56%** | **1.40 s · 74.35%** | **1.68 s · 71.73%** | **2.28 s · 75.21%** |
+| [CityGaussian](https://arxiv.org/abs/2404.01133) | 217 min · 45.9% | 163 min · 39.8% | 209 min · 45.5% | 215 min · 46.2% | 235 min · 45.3% |
+| [CityGS-X](https://arxiv.org/abs/2503.23044) | 716 min · 58.2% | OOM | 54.2% | 48.7% | 45.6% |
+| [UrbanGS](https://arxiv.org/abs/2602.02089) | — | — | 122 min · 54.6% | 50.3% | 49.3% |
+| [TwinScape-GS](https://arxiv.org/abs/2611.39665) | 72.3% | 68.1% | 59.8% | 53.1% | 50.1% |
+| [2DGS](https://arxiv.org/abs/2403.17888) | 27.0% | 44.3% | 53.1% | 48.5% | 45.8% |
+| [GOF](https://arxiv.org/abs/2404.10772) | Failed | 30.0% | 33.0% | 38.2% | 41.1% |
+| [SuGaR](https://arxiv.org/abs/2311.12775) | 16.9% | 7.1% | 41.7% | 32.9% | 38.4% |
+
+Times appear only where the source pairs them with the score. A dash marks a missing value. OOM means the run exceeded GPU memory.
+
+</details>
+
+FlashCity scores refer to the [archived builds](benchmarks/README.md#source-versions). The current engine produces different MatrixCity meshes. [Timing sources](benchmarks/timing.md#city-scale-meshes) · [Replay the five runs](docs/quick-start.md#replay-a-recorded-run)
+
+## GauU-Scene flyovers
 
 | Russian Building | Modern Building | Residence |
 |:---:|:---:|:---:|
-| [![A campus beside a lake](docs/russian.webp)](docs/russian.webp) | [![Courtyard and stepped rooftops](docs/modern.webp)](docs/modern.webp) | [![A cluster of residential towers](docs/residence.webp)](docs/residence.webp) |
-| **500 views · 1.40 s** | **633 views · 1.68 s** | **958 views · 2.28 s** |
+| [![Campus towers beside a lake](docs/russian.webp)](docs/russian.webp) | [![Courtyard and stepped rooftops](docs/modern.webp)](docs/modern.webp) | [![Apartment towers, streets and low-rise blocks viewed from above](docs/residence.webp)](docs/residence.webp) |
 
-| Scene | Input images | Time | Triangles | Mesh F1 |
-|:---|---:|---:|---:|---:|
-| Russian Building | 500 × 1600 × 1064 | **1.40 s** | 49,733,101 | **74.35%** |
-| Modern Building | 633 × 1600 × 1065 | **1.68 s** | 62,159,765 | **71.73%** |
-| Residence | 958 × 1600 × 1065 | **2.28 s** | 67,120,401 | **75.21%** |
+All three GauU-Scene reconstructions use [one configuration](configs/gauu.json). The [camera paths and renderer](gallery/) show the scored meshes without changing their geometry.
 
-Times cover process launch through colored mesh export. Camera estimation, evaluation and rendering are separate. F1 uses each dataset’s own distance thresholds and native sampling budget. The [drone animations](gallery/) use the scored meshes with display lighting and antialiasing.
+## Quick start
 
-The tables report [archived benchmark builds](benchmarks/README.md#source-versions). The current CUDA source produces different mesh hashes on MatrixCity. Use the linked source snapshots to replay the scored versions.
-
-## How it works
-
-- [View selection](src/scene.cpp) uses camera geometry to choose a small set of overlapping source images for each view.
-- [CUDA stereo](src/match.cu) propagates depth and plane hypotheses across an image pyramid. Cross-view checks filter inconsistent matches before [sparse surface fusion](src/fuse.cu).
-- [The image pipeline](src/main.cu) overlaps decoding with camera processing. The benchmark builds use batched GPU decoding for [PNG](src/png_batch.cu) or [JPEG](src/jpeg.hpp) and parallel writes for the [colored mesh](src/output.cuh).
-
-[How FlashCity overlaps work and where the time goes](docs/engine.md)
-
-## Run FlashCity
-
-For a prepared MatrixCity scene with PNGs under `images/` and a binary COLMAP model under `sparse/0/`, [install the dependencies](docs/quick-start.md#build) and run
+[Install the dependencies](docs/quick-start.md#build) and prepare a MatrixCity scene with PNGs in `images/` and a binary COLMAP model in `sparse/0/`.
 
 ```bash
 bash build.sh
 ./build/flashcity /path/to/scene out/demo --preset large
 ```
 
-Open `out/demo/mesh.ply` in a mesh viewer. See the [input guide](docs/quick-start.md#inputs) for other scenes and the [replay instructions](docs/quick-start.md#replay-a-recorded-run) for both MatrixCity scenes and three real GauU-Scene drone captures.
+Open `out/demo/mesh.ply` in a mesh viewer. [Other input formats](docs/quick-start.md#inputs) · [How it works](docs/engine.md)
 
 ## Citation
 
@@ -69,4 +75,4 @@ Open `out/demo/mesh.ply` in a mesh viewer. See the [input guide](docs/quick-star
 
 ## Contact
 
-For questions about FlashCity or research collaborations, email Tengkai Wang at [tengkai.wang@research.uwa.edu.au](mailto:tengkai.wang@research.uwa.edu.au).
+Tengkai Wang · [tengkai.wang@research.uwa.edu.au](mailto:tengkai.wang@research.uwa.edu.au)
