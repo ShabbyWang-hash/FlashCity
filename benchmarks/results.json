@@ -80,5 +80,119 @@
       "valid_fraction": 0.6701309524965267,
       "within_one_percent": 0.45898586362085253
     }
+  },
+  "russian": {
+    "dataset": "GauU-Scene",
+    "scene": "Russian Building",
+    "images": 500,
+    "width": 1600,
+    "height": 1064,
+    "held_out": 63,
+    "skipped": 0,
+    "gpu": "NVIDIA GeForce RTX 5090",
+    "process_seconds": 1.4831080492585897,
+    "engine_seconds": 1.432052253,
+    "vertices": 18137827,
+    "triangles": 33437075,
+    "mesh_sha256": "50715020fe436b4eff838bced0be50e8b5307b80179f891bc50c5c691221952e",
+    "image_list_sha256": "e2aa78e760c77e52f6fd8ee2f5da41782f86e119c48d06f5fb53928a11fd4e8d",
+    "executable_sha256": "2f8692d9e92edfbe05f068d730ba7e4bbb0d91122a6fca17f3417c35363453bf",
+    "evaluation_seed": 20260830,
+    "native": {
+      "f1": 0.7396226809662653,
+      "precision": 0.7436918258058833,
+      "recall": 0.7355978228449324,
+      "tau": 0.003888243676856575,
+      "samples": 51574902
+    },
+    "equal_count": {
+      "f1": 0.7030829169846431,
+      "precision": 0.7444315120350066,
+      "recall": 0.6660859370928274,
+      "tau": 0.003888243676856575,
+      "samples": 8859993
+    },
+    "earlier_engine": {
+      "process_seconds": 1.5880264323204756,
+      "mesh_sha256": "a8b8420dabf545ad6ffe54539d07f1e32ef99d3fbc0280e6095ac98b0877f8ed",
+      "native_f1": 0.6658665307164214,
+      "equal_count_f1": 0.6465005043882747
+    }
+  },
+  "modern": {
+    "dataset": "GauU-Scene",
+    "scene": "Modern Building",
+    "images": 633,
+    "width": 1600,
+    "height": 1065,
+    "held_out": 80,
+    "skipped": 0,
+    "gpu": "NVIDIA GeForce RTX 5090",
+    "process_seconds": 1.9334364850074053,
+    "engine_seconds": 1.880588576,
+    "vertices": 26464084,
+    "triangles": 48088330,
+    "mesh_sha256": "c82e7423165af8ea55eb29b3934519894e099739b7f878d0e68cefaa2d68741a",
+    "image_list_sha256": "98c5a91ebb08720bb58ba9acae9698f7329eaaa5d00acca6fbb129cd53dd81ca",
+    "executable_sha256": "2f8692d9e92edfbe05f068d730ba7e4bbb0d91122a6fca17f3417c35363453bf",
+    "evaluation_seed": 20260830,
+    "native": {
+      "f1": 0.6695938024695882,
+      "precision": 0.8293388839758402,
+      "recall": 0.56144897322908,
+      "tau": 0.004096531341279957,
+      "samples": 74552414
+    },
+    "equal_count": {
+      "f1": 0.6351657999532632,
+      "precision": 0.8296425185845515,
+      "recall": 0.5145500004712208,
+      "tau": 0.004096531341279957,
+      "samples": 14722454
+    },
+    "earlier_engine": {
+      "process_seconds": 1.9819771274924278,
+      "mesh_sha256": "390096150edbaed6b002ee12d490e0a1198d1cf5382e6c37859bfd9d4bae5852",
+      "native_f1": 0.5860718020122674,
+      "equal_count_f1": 0.5785986173964919
+    }
+  },
+  "residence": {
+    "dataset": "GauU-Scene",
+    "scene": "Residence",
+    "images": 958,
+    "width": 1600,
+    "height": 1065,
+    "held_out": 120,
+    "skipped": 0,
+    "gpu": "NVIDIA GeForce RTX 5090",
+    "process_seconds": 2.688381653279066,
+    "engine_seconds": 2.639588384,
+    "vertices": 29061354,
+    "triangles": 53553027,
+    "mesh_sha256": "573d51781bc1beafd4d270b9b7bd9762427f6b6841b3f61172fe45913d2dd214",
+    "image_list_sha256": "a33d91a1db78e78919de9eb1592d22a02f32fed500d55cd9168448395e7365a2",
+    "executable_sha256": "2f8692d9e92edfbe05f068d730ba7e4bbb0d91122a6fca17f3417c35363453bf",
+    "evaluation_seed": 20260830,
+    "native": {
+      "f1": 0.6999285653989766,
+      "precision": 0.7765889097246242,
+      "recall": 0.6370433480112789,
+      "tau": 0.0033452799917032916,
+      "samples": 82614381
+    },
+    "equal_count": {
+      "f1": 0.6635247272356055,
+      "precision": 0.7757371508674905,
+      "recall": 0.5796734366656756,
+      "tau": 0.0033452799917032916,
+      "samples": 16878572
+    },
+    "earlier_engine": {
+      "process_seconds": 2.935922732576728,
+      "mesh_sha256": "9b67d3e62a7dff3aaeea9e3d1687b573387a963e7189625b5f2224fa15297df4",
+      "native_f1": 0.6194522224143117,
+      "equal_count_f1": 0.6148709999687976
+    }
   }
 }
