@@ -71,51 +71,18 @@ Times appear only where the source pairs them with the score. A dash marks a mis
 
 ## Quick start
 
-### Reproduce the reported meshes
-
-We used **A33 for MatrixCity** and **A66 for GauU-Scene** to generate the five meshes in [Results](#results). The [current engine](src/) is A83 and can produce different meshes with the same settings.
-
-[Install the dependencies](docs/quick-start.md#build), then run the block for your dataset from the repository root. Replace `/data/…` with your [prepared scene paths](docs/quick-start.md#replay-a-recorded-run) and use a new output directory for each run.
-
-`--check` compares the calibration files, selected views and exported `mesh.ply` against the [recorded SHA-256 hashes](benchmarks/results.json). Add `--inspect` to check just the calibration and views without a GPU.
-
-#### MatrixCity · [A33 source](benchmarks/matrixcity-source.tar.gz)
-
-Export `NVCOMP_ROOT` with the path to the nvCOMP 6 SDK before building. Aerial reads PNGs from `images_1.2/` and Street from `images/`.
-
-```bash
-mkdir -p build/matrixcity
-tar -xzf benchmarks/matrixcity-source.tar.gz -C build/matrixcity
-bash build/matrixcity/build.sh
-matrix=build/matrixcity/build/flashcity
-python3 benchmarks/run.py aerial /data/aerial out/aerial --binary "$matrix" --check
-python3 benchmarks/run.py street /data/street out/street --binary "$matrix" --check
-```
-
-#### GauU-Scene · [A66 source](benchmarks/gauu-source.tar.gz)
-
-All three scenes use JPEGs in `images_3.4175/` and the original `sparse/0/points3D.bin`.
-
-```bash
-mkdir -p build/gauu
-tar -xzf benchmarks/gauu-source.tar.gz -C build/gauu
-FLASHCITY_NVJPEG=1 bash build/gauu/build.sh
-gauu=build/gauu/build/flashcity
-python3 benchmarks/run.py russian /data/russian out/russian --binary "$gauu" --check
-python3 benchmarks/run.py modern /data/modern out/modern --binary "$gauu" --check
-python3 benchmarks/run.py residence /data/residence out/residence --binary "$gauu" --check
-```
-
-### Run the current engine (A83)
-
-For a new MatrixCity reconstruction, prepare PNGs in `images/` and a binary COLMAP model in `sparse/0/`.
+[Install the dependencies](docs/quick-start.md#build) and [prepare a COLMAP scene](docs/quick-start.md#inputs) with undistorted PNG images. Run these commands from the repository root.
 
 ```bash
 bash build.sh
 ./build/flashcity /path/to/scene out/demo --preset large
 ```
 
-Open `out/demo/mesh.ply` in a mesh viewer. [Input formats and presets](docs/quick-start.md#inputs)
+Open `out/demo/mesh.ply` in a mesh viewer.
+
+### Reproduce the reported meshes
+
+Follow the [reproduction guide](docs/quick-start.md#replay-a-recorded-run) with the original source for [MatrixCity](benchmarks/matrixcity-source.tar.gz) or [GauU-Scene](benchmarks/gauu-source.tar.gz).
 
 ## Citation
 
@@ -126,7 +93,6 @@ If you use FlashCity in your research, please cite the software with this BibTeX
   author  = {Wang, Tengkai and {Astra 6.3}},
   title   = {{FlashCity}: Reconstructing City-Scale Surfaces in Seconds},
   year    = {2026},
-  version = {Git revision cd879f0},
   url     = {https://github.com/ShabbyWang-hash/FlashCity}
 }
 ```
