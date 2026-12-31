@@ -1,8 +1,8 @@
 <h1 align="center">FlashCity</h1>
 
 <p align="center">
-  To our knowledge, FlashCity is the <a href="benchmarks/timing.md#matrixcity-aerial"><strong>first framework</strong></a> to turn thousands of calibrated photos<br>
-  into <strong>accurate city-scale meshes in seconds</strong> on a single consumer GPU.
+  FlashCity can reconstruct <strong>city-scale meshes</strong> from thousands of calibrated photos<br>
+  in <a href="benchmarks/timing.md#matrixcity-aerial">a few seconds</a> on a single consumer GPU.
 </p>
 
 <p align="center">

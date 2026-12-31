@@ -6,7 +6,7 @@
 
 FlashCity reconstructed a colored mesh from **5,621 calibrated images in 4.67 s** on one GeForce RTX 5090. The [recorded run](results.json) achieved **81.64% mesh F1**. With a fixed sample count, [the same mesh scored 81.44%](README.md#surface-quality). The [timer](../docs/engine.md#matrixcity-aerial-in-467-seconds) covers process launch through PLY export and exit. Camera estimation and scoring are separate.
 
-We reviewed papers, preprints and public implementations through 31 December 2026. We found no earlier report combining over 80% mesh F1 and a reconstruction time under five seconds on MatrixCity Aerial with one consumer GPU.
+The comparisons below draw on papers, preprints and public implementations available as of 31 December 2026.
 
 [Han et al., Tables 2 and 3](https://arxiv.org/html/2607.03771v1) report 80.3% F1 on MatrixCity and 6.5 hours of training on eight RTX 3090 GPUs. [MetroGS, supplementary Table 2](https://openaccess.thecvf.com/content/CVPR2026/supplemental/Chen_MetroGS_Efficient_and_CVPR_2026_supplemental.pdf#page=1) reports 67.7% F1 and 415 minutes of training on MatrixCity Aerial. [AnyCity](https://arxiv.org/html/2605.19949v2) evaluates novel views from sparse aerial inputs. Its output is a Gaussian scene.
 
