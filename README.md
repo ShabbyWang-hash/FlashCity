@@ -54,3 +54,15 @@ bash build.sh
 ```
 
 Open `out/demo/mesh.ply` in a mesh viewer. See the [input guide](docs/quick-start.md#inputs) for other scenes and the [replay instructions](docs/quick-start.md#replay-a-recorded-run) for both MatrixCity scenes and three real GauU-Scene drone captures.
+
+## Citing InstantMVS
+
+```bibtex
+@misc{wang2026instantmvs,
+  author  = {Wang, Tengkai},
+  title   = {{InstantMVS}: Training-Free Multi-View Stereo on {CUDA}},
+  year    = {2026},
+  version = {Git revision 60a406d},
+  url     = {https://github.com/ShabbyWang-hash/InstantMVS}
+}
+```
