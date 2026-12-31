@@ -37,6 +37,10 @@ For Street, [MetroGS Table 2](https://arxiv.org/pdf/2511.19172#page=6) reports 6
 
 The expanded table uses [TwinScape-GS Tables 1–2](https://arxiv.org/pdf/2611.39665#page=6) for TwinScape-GS, SuGaR, GOF, 2DGS, the CityGS-X GauU-Scene scores and its Street memory failure. [UrbanGS Table 2](https://arxiv.org/abs/2602.02089) supplies the other two UrbanGS scores. Its two missing MatrixCity cells mean that those data are absent from the cited comparison.
 
+### Papers for the additional methods
+
+[CityGaussian](https://arxiv.org/abs/2404.01133) · [CityGS-X](https://arxiv.org/abs/2503.23044) · [UrbanGS](https://arxiv.org/abs/2602.02089) · [TwinScape-GS](https://arxiv.org/abs/2611.39665) · [2DGS](https://arxiv.org/abs/2403.17888) · [GOF](https://arxiv.org/abs/2404.10772) · [SuGaR](https://arxiv.org/abs/2311.12775)
+
 ## Point clouds on Mip-NeRF 360
 
 | Project | Dataset | Views per scene | Resolution | GPU | Time per scene | Output |
