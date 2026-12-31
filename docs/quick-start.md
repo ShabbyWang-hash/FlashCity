@@ -62,43 +62,52 @@ In this mode, `--check` verifies the calibration files and selected view list. A
 
 ## Replay a recorded run
 
-The [benchmark runner](../benchmarks/run.py) takes a scene key, a prepared input directory and a new output directory. The recipes preserve the recorded argument order, including repeated options where later values take precedence.
+Run these commands from the repository root after installing the [build dependencies](#build). The [runner](../benchmarks/run.py) verifies the source archive for the dataset, builds it under `build/replay/` and applies the original scene settings. You can skip the main engine build for this workflow. Use a fresh output directory for each run. To process just one scene, run its command with the corresponding input folder.
 
-| Key | Config | Input folder | Source archive |
-|:---|:---|:---|:---|
-| `aerial` | [Aerial](../configs/aerial.json) | `images_1.2/` | [MatrixCity](../benchmarks/matrixcity-source.tar.gz) |
-| `street` | [Street](../configs/street.json) | `images/` | [MatrixCity](../benchmarks/matrixcity-source.tar.gz) |
-| `russian`, `modern`, `residence` | [Shared drone settings](../configs/gauu.json) | `images_3.4175/` | [GauU-Scene](../benchmarks/gauu-source.tar.gz) |
+### MatrixCity
 
-The commands below build the historical sources in separate directories. Run them from the repository root with the codec dependencies above set up. Replace the input paths with prepared local data from [MatrixCity](https://github.com/city-super/MatrixCity) and [GauU-Scene](https://saliteta.github.io/CUHKSZ_SMBU/).
+Start with the calibrated [MatrixCity](https://github.com/city-super/MatrixCity) training splits. Aerial uses 5,621 views of Block All at 1600 × 900. Street uses 4,075 views of Block A at 1000 × 1000. Each input folder must contain the original PNGs and the corresponding binary COLMAP model under `sparse/0/`. Use the original image IDs and pose assignments. The fast reader expects non-interlaced 8-bit RGBA PNGs.
+
+The [preparation script](../benchmarks/prepare_matrixcity.py) copies camera parameters, removes sparse observations, verifies the pose files against the benchmark and links the original photo folder. It leaves the training data untouched. If you already have matching pose-only inputs, skip preparation.
 
 ```bash
-for group in matrixcity gauu; do
-    mkdir -p "build/$group"
-    tar -xzf "benchmarks/$group-source.tar.gz" -C "build/$group"
-    bash "build/$group/build.sh"
-done
-
-matrix=build/matrixcity/build/flashcity
-gauu=build/gauu/build/flashcity
-python3 benchmarks/run.py aerial /data/aerial out/check-aerial --binary "$matrix" --inspect --check
-python3 benchmarks/run.py aerial /data/aerial out/aerial --binary "$matrix" --check
-python3 benchmarks/run.py street /data/street out/street --binary "$matrix" --check
-python3 benchmarks/run.py russian /data/russian out/russian --binary "$gauu" --check
-python3 benchmarks/run.py modern /data/modern out/modern --binary "$gauu" --check
-python3 benchmarks/run.py residence /data/residence out/residence --binary "$gauu" --check
+export NVCOMP_ROOT=/path/to/nvcomp
+python3 benchmarks/prepare_matrixcity.py aerial /data/train/block_all prepared/aerial
+python3 benchmarks/prepare_matrixcity.py street /data/train/block_A prepared/street
+python3 benchmarks/run.py aerial prepared/aerial out/aerial --check-images
+python3 benchmarks/run.py street prepared/street out/street --check-images
 ```
 
-The GauU-Scene benchmarks use sparse observations and the corresponding original `points3D.bin`. The prepared MatrixCity inputs contain the training camera poses with no sparse observations. The accelerated reader expects the original non-interlaced 8-bit RGBA PNG layout. Re-encoded images, different camera models or changed image ordering can affect the results.
+### GauU-Scene
 
-Omit `--binary` to test the current source with a recorded recipe. The runner prints SHA-256 comparisons after timing. `--inspect` stops after building the graph and checking the view list. `--check` also verifies the archived camera-file hashes before launch and returns a failure on a mismatch. Photo bytes are outside these checks. A mesh mismatch requires fresh evaluation before assigning it a score. The datasets, reference geometry and external scoring tools are separate from this release.
+Use the calibrated [GauU-Scene](https://saliteta.github.io/CUHKSZ_SMBU/) captures with the original JPEGs under `images_3.4175/` and all three binary COLMAP files under `sparse/0/`, including `points3D.bin`. Keep every view in the input. The runner holds out every ninth view in order of image ID, starting with the first. The build requires nvJPEG.
+
+```bash
+python3 benchmarks/run.py russian /data/russian out/russian --check-images
+python3 benchmarks/run.py modern /data/modern out/modern --check-images
+python3 benchmarks/run.py residence /data/residence out/residence --check-images
+```
+
+### Check the result
+
+Open `mesh.ply` in the output folder. A successful replay with `--check-images` prints `MATCH` for `views.txt`, `mesh.ply` and the selected images. The [verification table](../benchmarks/README.md#verified-replay) shows the three replay times for each scene.
+
+- `--check` verifies calibration before launch and compares the ordered views and recorded mesh after the solver exits. A mismatch returns a nonzero exit code.
+- `--check-images` includes those checks and rereads the selected photos after timing. The input fingerprint is SHA-256 over the concatenated 32-byte SHA-256 digests of the original files in `views.txt` order.
+- `--inspect --check-images` verifies inputs and view selection without reconstructing a mesh. Building from source still needs the CUDA Toolkit.
+- `--binary /path/to/flashcity` selects an existing executable. To try a recorded recipe with the current engine, pass `--binary build/flashcity`. Use `--pipeline shared` for the current dataset presets.
+
+For example, verify the Aerial inputs before a GPU run with `python3 benchmarks/run.py aerial prepared/aerial out/check-aerial --inspect --check-images`.
+
+The [replay record](../benchmarks/replay.json) identifies the tested build environment. Different inputs or builds can change a mesh. Evaluate any changed mesh before reporting its score. The datasets, reference geometry and external scoring tools are separate from this release.
 
 After a run, [inspect the stage timings](engine.md) or [render a drone animation](../gallery/).
 
 ## Host tests
 
-Run the numerical checks with the CUDA headers and TurboJPEG development headers installed. They use the host compiler and no GPU.
+The replay tests use only Python’s standard library. The numerical tests also require a C++ compiler, CUDA headers and TurboJPEG development headers. Both suites run without a GPU.
 
 ```bash
+python3 tests/test_replay.py
 JOBS=4 bash tests/run_host.sh
 ```

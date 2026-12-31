@@ -61,6 +61,26 @@ The [records](results.json) include the input counts, output hashes, evaluation 
 
 The evaluator uses fixed registration across methods and a scene-specific polygon crop. It sets the distance threshold to 1.5 times the mean nearest-neighbor distance in the reference and uses voxels half that size. The native budget is the sum of vertex and face counts. The equal-count check holds the requested sample count fixed across methods per scene. Both use the raw mesh and seed 20260830. See the [engine timings](../docs/engine.md) for individual stages and the [timing comparison](timing.md) for the earlier engine and published MVS times.
 
+## Verified replay
+
+**All 15 reconstructions matched the published mesh files byte for byte.** We rebuilt both source archives and ran each scene three times on one RTX 5090. Each run also matched the recorded camera files, ordered view list, vertex count and triangle count.
+
+| Scene | Original | Replay 1 | Replay 2 | Automatic replay | Mesh matches |
+|:---|---:|---:|---:|---:|---:|
+| Aerial | 4.6667 s | 6.5105 s | 4.6891 s | 4.7270 s | 3/3 |
+| Street | 3.0143 s | 3.8162 s | 2.3599 s | 2.3705 s | 3/3 |
+| Russian Building | 1.4002 s | 1.7521 s | 1.5187 s | 1.5182 s | 3/3 |
+| Modern Building | 1.6758 s | 2.0814 s | 1.8672 s | 1.8677 s | 3/3 |
+| Residence | 2.2807 s | 2.8549 s | 2.6621 s | 2.5184 s | 3/3 |
+
+The first two runs used explicit builds of the archives. The third used the [benchmark runner](run.py) to select and build the source for each dataset. It also checked the bytes of every selected photo. The [replay record](replay.json) includes the source, executable, input and output hashes.
+
+Each time covers a fresh reconstruction process from launch through mesh export and exit. We used a RAM filesystem for output and left the input cache in place between runs. Compilation, input preparation and checksum verification are outside the timer. The homepage reports the original individual runs. The replay columns show how the times varied on the same GPU.
+
+We matched each mesh hash to the original native and equal-count evaluation records and checked precision, recall, F1, distance threshold and sample count. The scores come from those evaluations. This replay did not repeat surface sampling or registration.
+
+[Reproduce a mesh](../docs/quick-start.md#replay-a-recorded-run) · [Original measurements](results.json)
+
 ## Source versions
 
 The [current source](../src/) corresponds to T0-Revisited revision A83. The only change inside the source directory is the program name in the help text. The scored meshes came from earlier versions. Two source archives retain those versions with portable build scripts. Each archive contains the engine source and build script, without datasets or executables.
@@ -69,8 +89,6 @@ The [current source](../src/) corresponds to T0-Revisited revision A83. The only
 |---|---|---|
 | MatrixCity (A33) | [Source archive](matrixcity-source.tar.gz) | `cd1520ba3d1f9ac846e7d3e7ffff278b5c47777f6a96298998c5f2f1db9ab78f` |
 | GauU-Scene (A66) | [Source archive](gauu-source.tar.gz) | `4fefae875ed9003fc877d882a184677b76dd7eb1c64e838a60091d5d7f955ffa` |
-
-We built the current engine and both archived versions. All five selected view lists matched the recorded SHA-256 values using the current engine and their respective archives. We also checked the prepared binary camera files. These checks do not cover photo contents or geometry. We have not repeated full GPU reconstruction with the repackaged archives.
 
 The current engine completed both MatrixCity reconstructions with the archived settings. It produced 38,967,274 triangles on Aerial and 7,880,456 on Street in single functional runs of 6.47 s and 3.71 s. The mesh hashes changed. These runs have no new F1 measurements. Follow the [replay guide](../docs/quick-start.md#replay-a-recorded-run) to compare local outputs against the [recorded hashes](results.json).
 

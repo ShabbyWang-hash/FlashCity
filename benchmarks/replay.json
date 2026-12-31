@@ -1,0 +1,155 @@
+{
+  "benchmark_commit": "7cff72cb16b500a3c913d5972fff371a5869b4dd",
+  "gpu": "NVIDIA GeForce RTX 5090",
+  "driver": "595.84",
+  "nvcc": "12.8.93",
+  "gcc": "11.4.0",
+  "arch": "sm_120",
+  "output": "tmpfs",
+  "archives": {
+    "MatrixCity": {
+      "file": "matrixcity-source.tar.gz",
+      "sha256": "cd1520ba3d1f9ac846e7d3e7ffff278b5c47777f6a96298998c5f2f1db9ab78f",
+      "manual_build_sha256": "fffdacadbaebcf34f6ffde99e2101e370bcf1c6f260e0f8cb155ea663a9af2a8",
+      "automatic_build_sha256": "8d4e63e382ab74fd1e2e962228b4c439887fdd070820752b4fd52178ad82181c"
+    },
+    "GauU-Scene": {
+      "file": "gauu-source.tar.gz",
+      "sha256": "4fefae875ed9003fc877d882a184677b76dd7eb1c64e838a60091d5d7f955ffa",
+      "manual_build_sha256": "695179d7ab080fc3142b90e8a10c93f8b43cd0afc55ae9af73a6b55997b960cc",
+      "automatic_build_sha256": "692a462c5797d26af5c54895342771c7e9924288799c3e9870a100f4570a6a9c"
+    }
+  },
+  "scenes": {
+    "aerial": {
+      "runs": [
+        {
+          "process_seconds": 6.5105,
+          "views_sha256": "fd8a766883fe83dbdb04c70489eecd7088c4aa63b33bbfde3ed348edfb5a5a11",
+          "mesh_sha256": "80c0f0a2f385430b3683b27780e47051d6a34b258bfd47e991f85dc2481d2c8a",
+          "mesh_bytes": 806920315,
+          "build": "manual"
+        },
+        {
+          "process_seconds": 4.6891,
+          "views_sha256": "fd8a766883fe83dbdb04c70489eecd7088c4aa63b33bbfde3ed348edfb5a5a11",
+          "mesh_sha256": "80c0f0a2f385430b3683b27780e47051d6a34b258bfd47e991f85dc2481d2c8a",
+          "mesh_bytes": 806920315,
+          "build": "manual"
+        },
+        {
+          "process_seconds": 4.727,
+          "views_sha256": "fd8a766883fe83dbdb04c70489eecd7088c4aa63b33bbfde3ed348edfb5a5a11",
+          "mesh_sha256": "80c0f0a2f385430b3683b27780e47051d6a34b258bfd47e991f85dc2481d2c8a",
+          "mesh_bytes": 806920315,
+          "build": "automatic"
+        }
+      ],
+      "selected_images_sha256": "7cb83c597d3625a3db2688a2a8774b9a7053da0646a8a75dea2a11d8eb0fb11a"
+    },
+    "street": {
+      "runs": [
+        {
+          "process_seconds": 3.8162,
+          "views_sha256": "ac1b592d66f0b6ecdc6cae9d03d7d2fd8c5bd39998600bc9f7227371fa5dab0d",
+          "mesh_sha256": "e336acdd64530227625de6dc0f918d772402bf359f8dafca85715d123891bba5",
+          "mesh_bytes": 167265987,
+          "build": "manual"
+        },
+        {
+          "process_seconds": 2.3599,
+          "views_sha256": "ac1b592d66f0b6ecdc6cae9d03d7d2fd8c5bd39998600bc9f7227371fa5dab0d",
+          "mesh_sha256": "e336acdd64530227625de6dc0f918d772402bf359f8dafca85715d123891bba5",
+          "mesh_bytes": 167265987,
+          "build": "manual"
+        },
+        {
+          "process_seconds": 2.3705,
+          "views_sha256": "ac1b592d66f0b6ecdc6cae9d03d7d2fd8c5bd39998600bc9f7227371fa5dab0d",
+          "mesh_sha256": "e336acdd64530227625de6dc0f918d772402bf359f8dafca85715d123891bba5",
+          "mesh_bytes": 167265987,
+          "build": "automatic"
+        }
+      ],
+      "selected_images_sha256": "3e45dc699587ad79193652fde616f012fe1a9c7e69955f174adbc6c9d3323319"
+    },
+    "russian": {
+      "runs": [
+        {
+          "process_seconds": 1.7521,
+          "views_sha256": "e2aa78e760c77e52f6fd8ee2f5da41782f86e119c48d06f5fb53928a11fd4e8d",
+          "mesh_sha256": "7bffba86665c064ab54204350a4ab52d7ee50d77b7019177fb9ee141a022cc3b",
+          "mesh_bytes": 1054341563,
+          "build": "manual"
+        },
+        {
+          "process_seconds": 1.5187,
+          "views_sha256": "e2aa78e760c77e52f6fd8ee2f5da41782f86e119c48d06f5fb53928a11fd4e8d",
+          "mesh_sha256": "7bffba86665c064ab54204350a4ab52d7ee50d77b7019177fb9ee141a022cc3b",
+          "mesh_bytes": 1054341563,
+          "build": "manual"
+        },
+        {
+          "process_seconds": 1.5182,
+          "views_sha256": "e2aa78e760c77e52f6fd8ee2f5da41782f86e119c48d06f5fb53928a11fd4e8d",
+          "mesh_sha256": "7bffba86665c064ab54204350a4ab52d7ee50d77b7019177fb9ee141a022cc3b",
+          "mesh_bytes": 1054341563,
+          "build": "automatic"
+        }
+      ],
+      "selected_images_sha256": "f31bab18785230fdf46d1561c39d47916929ac72ada7252dd756de9c5e165ce9"
+    },
+    "modern": {
+      "runs": [
+        {
+          "process_seconds": 2.0814,
+          "views_sha256": "98c5a91ebb08720bb58ba9acae9698f7329eaaa5d00acca6fbb129cd53dd81ca",
+          "mesh_sha256": "92b31851ca5986e2f4fbc1a8f909ab13692c050b33f016d21481c8ce6e1f3acc",
+          "mesh_bytes": 1324166745,
+          "build": "manual"
+        },
+        {
+          "process_seconds": 1.8672,
+          "views_sha256": "98c5a91ebb08720bb58ba9acae9698f7329eaaa5d00acca6fbb129cd53dd81ca",
+          "mesh_sha256": "92b31851ca5986e2f4fbc1a8f909ab13692c050b33f016d21481c8ce6e1f3acc",
+          "mesh_bytes": 1324166745,
+          "build": "manual"
+        },
+        {
+          "process_seconds": 1.8677,
+          "views_sha256": "98c5a91ebb08720bb58ba9acae9698f7329eaaa5d00acca6fbb129cd53dd81ca",
+          "mesh_sha256": "92b31851ca5986e2f4fbc1a8f909ab13692c050b33f016d21481c8ce6e1f3acc",
+          "mesh_bytes": 1324166745,
+          "build": "automatic"
+        }
+      ],
+      "selected_images_sha256": "7169b775f45fb9d42881263f1011fd8d7a0b50f6f850b79618340331c9cee378"
+    },
+    "residence": {
+      "runs": [
+        {
+          "process_seconds": 2.8549,
+          "views_sha256": "a33d91a1db78e78919de9eb1592d22a02f32fed500d55cd9168448395e7365a2",
+          "mesh_sha256": "3360e4c320a1884a0ff0f35b46b09b77f70fe3f58ccb2ecb6d22ba7b3ef03724",
+          "mesh_bytes": 1422193033,
+          "build": "manual"
+        },
+        {
+          "process_seconds": 2.6621,
+          "views_sha256": "a33d91a1db78e78919de9eb1592d22a02f32fed500d55cd9168448395e7365a2",
+          "mesh_sha256": "3360e4c320a1884a0ff0f35b46b09b77f70fe3f58ccb2ecb6d22ba7b3ef03724",
+          "mesh_bytes": 1422193033,
+          "build": "manual"
+        },
+        {
+          "process_seconds": 2.5184,
+          "views_sha256": "a33d91a1db78e78919de9eb1592d22a02f32fed500d55cd9168448395e7365a2",
+          "mesh_sha256": "3360e4c320a1884a0ff0f35b46b09b77f70fe3f58ccb2ecb6d22ba7b3ef03724",
+          "mesh_bytes": 1422193033,
+          "build": "automatic"
+        }
+      ],
+      "selected_images_sha256": "c1b8393b5c475e7d135879f1587d716bb072e6b8f8655be28b4ae309434a4dcd"
+    }
+  }
+}
