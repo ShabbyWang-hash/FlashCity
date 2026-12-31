@@ -1,7 +1,7 @@
 <h1 align="center">FlashCity</h1>
 
 <p align="center">
-  <strong>Reconstructing City-Scale Surfaces in Seconds</strong>
+  <strong>Reconstructing City-Scale Surfaces in Seconds on a Single Consumer GPU</strong>
 </p>
 
 <p align="center">
