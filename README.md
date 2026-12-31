@@ -4,7 +4,7 @@
 
 FlashCity builds a colored 3D mesh directly from photos and camera poses. It runs on CUDA without training, pretrained weights or input depth maps.
 
-[Quick start](docs/quick-start.md) · [CUDA source](src/) · [Benchmark protocol](benchmarks/) · [Timing comparison with FlashMVS and WishMVS](benchmarks/timing.md) · [Contact](#contact)
+[Quick start](docs/quick-start.md) · [CUDA source](src/) · [Benchmark protocol](benchmarks/) · [Timing comparison with FlashMVS and WishMVS](benchmarks/timing.md) · [Citation](#citation) · [Contact](#contact)
 
 [![A flight over MatrixCity Aerial showing vertex color and shaded geometry on the same mesh](docs/flashcity.webp)](docs/aerial.jpg)
 
@@ -55,15 +55,15 @@ bash build.sh
 
 Open `out/demo/mesh.ply` in a mesh viewer. See the [input guide](docs/quick-start.md#inputs) for other scenes and the [replay instructions](docs/quick-start.md#replay-a-recorded-run) for both MatrixCity scenes and three real GauU-Scene drone captures.
 
-## Citing InstantMVS
+## Citation
 
 ```bibtex
-@misc{wang2026instantmvs,
+@misc{wang2026flashcity,
   author  = {Wang, Tengkai},
-  title   = {{InstantMVS}: Training-Free Multi-View Stereo on {CUDA}},
+  title   = {{FlashCity}: Training-Free City-Scale Mesh Reconstruction on {CUDA}},
   year    = {2026},
-  version = {Git revision 60a406d},
-  url     = {https://github.com/ShabbyWang-hash/InstantMVS}
+  version = {Git revision cd879f0},
+  url     = {https://github.com/ShabbyWang-hash/FlashCity}
 }
 ```
 
