@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run a shared FlashCity preset or replay a recorded benchmark recipe."""
+"""Reproduce the FlashCity results, try a dataset preset or replay a historical build."""
 import argparse
 import fcntl
 import hashlib
@@ -61,13 +61,13 @@ def main():
     parser.add_argument("scene", choices=["aerial", "street", "russian", "modern", "residence"])
     parser.add_argument("input", type=Path, help="Root containing sparse/0 and the image directory")
     parser.add_argument("output", type=Path, help="New run directory")
-    parser.add_argument("--pipeline", choices=("shared", "recorded"), default="recorded",
-                        help="Use the current dataset preset or the original benchmark options")
+    parser.add_argument("--pipeline", choices=("current", "shared", "recorded"), default="current",
+                        help="current (default) runs the published configurations with build/flashcity. shared uses dataset presets. recorded rebuilds the archived sources.")
     parser.add_argument("--binary", type=Path,
-                        help="Override the automatic recorded build or the shared engine")
+                        help="Override the executable for the selected pipeline")
     parser.add_argument("--inspect", action="store_true", help="Check the view graph without CUDA")
     parser.add_argument("--images", help="Override the image directory relative to the input root")
-    parser.add_argument("--check", action="store_true", help="Verify input calibration, selected views and, for replays, the recorded mesh")
+    parser.add_argument("--check", action="store_true", help="Verify input calibration, selected views and the mesh for current or recorded runs")
     parser.add_argument("--check-images", action="store_true",
                         help="Also verify all selected photo bytes after timing. Implies --check.")
     args = parser.parse_args()
@@ -75,7 +75,8 @@ def main():
         args.check = True
     if args.output.exists():
         parser.error("Choose a new output directory")
-    expected = json.loads((ROOT / "benchmarks" / "results.json").read_text())[args.scene]
+    records = "archived-results.json" if args.pipeline == "recorded" else "results.json"
+    expected = json.loads((ROOT / "benchmarks" / records).read_text())[args.scene]
     if args.pipeline == "shared":
         # Only the input directory varies within each dataset. The C++ presets
         # supply the matching and fusion settings, including the holdout policy.
@@ -99,7 +100,7 @@ def main():
             if not camera.is_file() or digest(camera) != wanted:
                 parser.error(f"{camera} differs from the recorded calibration. "
                              "Omit --check and --check-images to use other input files.")
-    if args.check_images or (args.pipeline == "recorded" and args.binary is None):
+    if args.pipeline == "recorded" and (args.check_images or args.binary is None):
         replay = json.loads((ROOT / "benchmarks" / "replay.json").read_text())
     if args.binary is None:
         if args.pipeline == "recorded":
@@ -125,7 +126,7 @@ def main():
     print(f"Process time {elapsed:.4f} s")
     checks = [("views.txt", "image_list_sha256")]
     if not args.inspect:
-        if args.pipeline == "recorded":
+        if args.pipeline != "shared":
             checks.append(("mesh.ply", "mesh_sha256"))
         else:
             print("mesh.ply", digest(args.output / "mesh.ply"), "NEW RUN")
@@ -143,7 +144,8 @@ def main():
             images = selected_images_digest(args.input / folder, views)
         except OSError as exc:
             parser.error(f"Cannot verify images. {exc}")
-        match = images == replay["scenes"][args.scene]["selected_images_sha256"]
+        photo_record = replay["scenes"][args.scene] if args.pipeline == "recorded" else expected
+        match = images == photo_record["selected_images_sha256"]
         print("selected images", images, "MATCH" if match else "DIFFERENT")
         ok &= match
     if not ok:

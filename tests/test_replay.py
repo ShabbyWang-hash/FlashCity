@@ -23,8 +23,8 @@ runner = load_tool("run")
 
 
 class ReplayTests(unittest.TestCase):
-    def test_published_replays(self):
-        records = json.loads((BENCH / "results.json").read_text())
+    def test_archived_replays(self):
+        records = json.loads((BENCH / "archived-results.json").read_text())
         replay = json.loads((BENCH / "replay.json").read_text())
         self.assertEqual(records.keys(), replay["scenes"].keys())
         for scene, ref in records.items():
@@ -36,6 +36,27 @@ class ReplayTests(unittest.TestCase):
                 self.assertEqual(run["mesh_sha256"], ref["mesh_sha256"])
                 self.assertEqual(run["views_sha256"], ref["image_list_sha256"])
                 self.assertGreater(run["process_seconds"], 0)
+
+    def test_current_results(self):
+        records = json.loads((BENCH / "results.json").read_text())
+        replay = json.loads((BENCH / "replay.json").read_text())
+        self.assertEqual(records.keys(), replay["scenes"].keys())
+        self.assertEqual(len({r["executable_sha256"] for r in records.values()}), 1)
+        for scene, ref in records.items():
+            recipe = "gauu" if ref["dataset"] == "GauU-Scene" else scene
+            self.assertEqual(ref["config"], f"configs/{recipe}.json")
+            self.assertEqual(runner.digest(BENCH.parent / ref["config"]), ref["config_sha256"])
+            self.assertEqual(ref["selected_images_sha256"],
+                             replay["scenes"][scene]["selected_images_sha256"])
+            self.assertEqual(ref["native"]["samples"], ref["vertices"] + ref["triangles"])
+            runs = ref["measured_runs"]
+            self.assertEqual(len(runs), 3)
+            self.assertEqual(sorted(r["process_seconds"] for r in runs)[1], ref["process_seconds"])
+            self.assertEqual(runs[ref["median_trial"] - 1]["process_seconds"], ref["process_seconds"])
+            for run in runs:
+                self.assertFalse(run["warmup"])
+                self.assertEqual(run["mesh_sha256"], ref["mesh_sha256"])
+                self.assertEqual(run["executable_sha256"], ref["executable_sha256"])
 
     def test_pose_only(self):
         count = struct.pack("<Q", 2)

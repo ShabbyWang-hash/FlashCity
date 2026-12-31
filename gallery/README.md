@@ -4,11 +4,11 @@ Each animation uses the vertex colors and triangles from one scored PLY. The cam
 
 The renderer averages the shading normals over adjacent vertices, adjusts exposure and saturation, adds depth shading and downsamples a 2× supersampled image. It leaves positions, connectivity and holes unchanged. Rendering time is separate from reconstruction.
 
-The [Residence camera](residence.camera) looks across a junction beside a sports court. Across 96 frames, 0.40% of the camera rays missed every triangle, compared with 4.54% on the [previous path over the towers](https://github.com/ShabbyWang-hash/FlashCity/blob/4f837e5a4d524f8b77bad3ad4fccd4c600025cd1/gallery/residence.camera). The renderer counts these rays before downsampling. The percentage describes the camera view only. Both paths use the same scored mesh.
+The [Residence camera](residence.camera) looks across a junction beside a sports court. Across 96 frames, 0.395% of the camera rays missed every triangle before downsampling. This fraction depends on the camera path.
 
 ## Build and run
 
-Install a C++17 compiler with OpenMP, Embree 3, OpenCV 4, libwebp and libwebpmux. Run these commands from the repository root after [reconstructing the three scenes](../docs/quick-start.md#replay-a-recorded-run).
+Install a C++17 compiler with OpenMP, Embree 3, OpenCV 4, libwebp and libwebpmux. Run these commands from the repository root after [reconstructing the three scenes](../docs/quick-start.md#reproduce-the-five-meshes).
 
 ```bash
 mkdir -p build

@@ -14,33 +14,31 @@ Once image names and intrinsics are available, [the engine](../src/main.cu) star
 
 The [output path](../src/output.cuh) packs mesh data on the GPU. Separate workers can write independent file ranges while subsequent data is transferred. The benchmark recipes select mapped output and specify the number of writers. All writers finish before the final file rename.
 
-## MatrixCity Aerial in 4.67 seconds
+## MatrixCity Aerial
 
-The [Aerial run](../benchmarks/results.json) used 5,621 calibrated PNGs. FlashCity estimated depth from the photographs, fused the depth maps and wrote a colored mesh with 38,977,245 triangles. The elapsed time was 4.6667 seconds from process launch to exit.
+The [Aerial run](../benchmarks/results.json) used 5,621 calibrated PNGs. FlashCity estimated depth from the photographs, fused the depth maps and wrote a colored mesh with 38,967,274 triangles. The elapsed time was 4.7921 seconds from process launch to exit.
 
 | Stage | Time | Included work |
 |:---|---:|:---|
-| Input | 2.640 s | Read the camera model, select views, wait for the images and initialize CUDA data. |
-| Multi-view stereo | 1.441 s | Build the image pyramid, estimate depth with PatchMatch, check agreement across views and propagate local planes. |
-| Depth fusion | 0.282 s | Allocate sparse blocks, estimate local surfaces, test visibility and build the surface field. |
-| Meshing | 0.050 s | Extract triangles with marching cubes, filter connected components and refine the surface. |
-| PLY export | 0.178 s | Pack vertex colors and geometry and write the file. |
-| Other process time | 0.076 s | Time outside the named counters, including process startup and exit. |
+| Input | 2.691 s | Read the camera model, select views, wait for the images and initialize CUDA data. |
+| Multi-view stereo | 1.486 s | Build the image pyramid, estimate depth with PatchMatch, check agreement across views and propagate local planes. |
+| Depth fusion | 0.300 s | Allocate sparse blocks, estimate local surfaces, test visibility and build the surface field. |
+| Meshing | 0.051 s | Extract triangles with marching cubes, filter connected components and refine the surface. |
+| PLY export | 0.187 s | Pack vertex colors and geometry and write the file. |
+| Other process time | 0.077 s | Time outside the named counters, including process startup and exit. |
 
-Fusion and meshing together took **0.332 s**. The input row counts only the part of image loading left after camera processing. The full 2.627 s image task overlaps that work.
+Fusion and meshing together took **0.351 s**. The input row counts only the part of image loading left after camera processing. The full 2.681 s image task overlaps that work.
 
-## Recorded timings
+## Stage timings
 
-These counters come from the five [recorded builds](../benchmarks/README.md#source-versions). The photo task runs concurrently with camera processing. The wait column measures time still spent waiting for images once camera work is ready. Adding these two columns would double-count part of the same work.
+These counters come from the median trial for each [scene](../benchmarks/results.json). The photo task overlaps camera processing. Only the remaining wait contributes to the input stage.
 
 | Scene | Photo task | Wait for images | Mesh write | Process time |
 |:---|---:|---:|---:|---:|
-| Aerial | 2.627 s | 2.588 s | 0.178 s | 4.667 s |
-| Street | 1.703 s | 1.663 s | 0.067 s | 3.014 s |
-| Russian Building | 0.254 s | 0.063 s | 0.104 s | 1.400 s |
-| Modern Building | 0.241 s | 0.037 s | 0.113 s | 1.676 s |
-| Residence | 0.260 s | 0.020 s | 0.116 s | 2.281 s |
+| Aerial | 2.681 s | 2.651 s | 0.187 s | 4.792 s |
+| Street | 1.129 s | 1.126 s | 0.060 s | 2.405 s |
+| Russian Building | 0.212 s | 0.003 s | 0.080 s | 1.543 s |
+| Modern Building | 0.249 s | 0.028 s | 0.098 s | 1.957 s |
+| Residence | 0.279 s | 0.008 s | 0.106 s | 2.567 s |
 
-On Modern Building, the photo task ran for 241 ms and only 37 ms remained exposed after camera processing. On Aerial, waiting for the 5,621 PNG images still took about 55% of total process time. The counters describe where time went in these runs. Isolating the speedup from each optimization would require a controlled ablation.
-
-[All stage timings](../benchmarks/results.json) · [Run a recorded recipe](quick-start.md#replay-a-recorded-run) · [Compare measurement boundaries](../benchmarks/timing.md)
+[All stage timings](../benchmarks/results.json) · [Reproduce the five meshes](quick-start.md#reproduce-the-five-meshes) · [Compare measurement boundaries](../benchmarks/timing.md)

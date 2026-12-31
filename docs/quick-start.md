@@ -49,20 +49,14 @@ Use a different output directory for each command. The first command checks cali
 
 Use `--images FOLDER` to change the image directory. The positional form defaults to `city`. The `--input ... --out ...` form defaults to manual settings. Pass a preset explicitly when experimenting. `--hold 0` selects all views. The `city` and `large` presets need at least 25 selected views for their default neighbor checks. New captures need sufficient overlap and a depth range consistent with the camera layout. The engine interprets `--zmin`, `--zmax` and `--voxel` relative to scene scale.
 
-## Run the current pipeline
+## Reproduce the five meshes
 
-Build once from the current source. The `--pipeline shared` option uses the `large` preset for both MatrixCity scenes and `city` for all three GauU-Scene captures. Within a dataset, only the input paths change. The runner reads the image folder from the [scene record](../benchmarks/results.json). Pass `--images` to override it.
+Run these commands from the repository root after installing the [build dependencies](#build). Build the current source once with nvCOMP and nvJPEG. The [benchmark runner](../benchmarks/run.py) uses this executable for all five scenes by default. It loads the settings from [Aerial](../configs/aerial.json), [Street](../configs/street.json) or [GauU-Scene](../configs/gauu.json). Use a new output directory for each run.
 
 ```bash
-python3 benchmarks/run.py aerial /data/aerial out/aerial-graph --pipeline shared --inspect --check
-python3 benchmarks/run.py residence /data/residence out/residence-new --pipeline shared
+export NVCOMP_ROOT=/path/to/nvcomp
+FLASHCITY_NVJPEG=1 bash build.sh
 ```
-
-In this mode, `--check` verifies the calibration files and selected view list. A full run prints the new mesh hash for independent evaluation. The default `--pipeline recorded` mode uses the settings below.
-
-## Replay a recorded run
-
-Run these commands from the repository root after installing the [build dependencies](#build). The [runner](../benchmarks/run.py) verifies the source archive for the dataset, builds it under `build/replay/` and applies the original scene settings. You can skip the main engine build for this workflow. Use a fresh output directory for each run. To process just one scene, run its command with the corresponding input folder.
 
 ### MatrixCity
 
@@ -71,7 +65,6 @@ Start with the calibrated [MatrixCity](https://github.com/city-super/MatrixCity)
 The [preparation script](../benchmarks/prepare_matrixcity.py) copies camera parameters, removes sparse observations, verifies the pose files against the benchmark and links the original photo folder. It leaves the training data untouched. If you already have matching pose-only inputs, skip preparation.
 
 ```bash
-export NVCOMP_ROOT=/path/to/nvcomp
 python3 benchmarks/prepare_matrixcity.py aerial /data/train/block_all prepared/aerial
 python3 benchmarks/prepare_matrixcity.py street /data/train/block_A prepared/street
 python3 benchmarks/run.py aerial prepared/aerial out/aerial --check-images
@@ -90,18 +83,35 @@ python3 benchmarks/run.py residence /data/residence out/residence --check-images
 
 ### Check the result
 
-Open `mesh.ply` in the output folder. A successful replay with `--check-images` prints `MATCH` for `views.txt`, `mesh.ply` and the selected images. The [verification table](../benchmarks/README.md#verified-replay) shows the three replay times for each scene.
+Open `mesh.ply` in the output folder. A successful replay with `--check-images` prints `MATCH` for `views.txt`, `mesh.ply` and the selected images. See [timings and verification](../benchmarks/README.md#verified-replay) for the three measured trials per scene.
 
 - `--check` verifies calibration before launch and compares the ordered views and recorded mesh after the solver exits. A mismatch returns a nonzero exit code.
 - `--check-images` includes those checks and rereads the selected photos after timing. The input fingerprint is SHA-256 over the concatenated 32-byte SHA-256 digests of the original files in `views.txt` order.
 - `--inspect --check-images` verifies inputs and view selection without reconstructing a mesh. Building from source still needs the CUDA Toolkit.
-- `--binary /path/to/flashcity` selects an existing executable. To try a recorded recipe with the current engine, pass `--binary build/flashcity`. Use `--pipeline shared` for the current dataset presets.
+- `--binary /path/to/flashcity` selects an existing executable. Use `--pipeline shared` for the current dataset presets.
 
 For example, verify the Aerial inputs before a GPU run with `python3 benchmarks/run.py aerial prepared/aerial out/check-aerial --inspect --check-images`.
 
-The [replay record](../benchmarks/replay.json) identifies the tested build environment. Different inputs or builds can change a mesh. Evaluate any changed mesh before reporting its score. The datasets, reference geometry and external scoring tools are separate from this release.
+The [measurements](../benchmarks/results.json) include source, configuration, executable, input and mesh hashes. Different inputs or builds can change a mesh. Evaluate any changed mesh before reporting its score. The datasets, reference geometry and external scoring tools are separate from this release.
 
 After a run, [inspect the stage timings](engine.md) or [render a drone animation](../gallery/).
+
+## Run the current pipeline
+
+Use `--pipeline current` (the default) for the results above. For experiments with one preset per dataset, `--pipeline shared` uses `large` on both MatrixCity scenes and `city` on all three GauU-Scene captures. It prints the new mesh hash and checks only the inputs and view list.
+
+```bash
+python3 benchmarks/run.py aerial prepared/aerial out/aerial-graph --pipeline shared --inspect --check
+python3 benchmarks/run.py residence /data/residence out/residence-new --pipeline shared
+```
+
+## Replay a recorded run
+
+For the [earlier results](../benchmarks/README.md#earlier-results), append `--pipeline recorded` to a reconstruction command above and choose a fresh output folder. This verifies and builds the source archive for the dataset under `build/replay/`. The runner checks the mesh against the [archived hashes](../benchmarks/archived-results.json).
+
+```bash
+python3 benchmarks/run.py aerial prepared/aerial out/aerial-archive --pipeline recorded --check-images
+```
 
 ## Host tests
 

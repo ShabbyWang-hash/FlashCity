@@ -1,10 +1,10 @@
 # How long does reconstruction take?
 
-[FlashCity](../README.md) takes **1.40–2.28 s** for the three real drone captures and **3.01–4.67 s** for the two MatrixCity scenes. Each run starts with calibrated photos and ends with a colored triangle mesh.
+[FlashCity](../README.md) takes **1.54–2.57 s** for the three real drone captures and **2.41–4.79 s** for the two MatrixCity scenes. Each run starts with calibrated photos and ends with a colored triangle mesh.
 
 ## MatrixCity Aerial
 
-FlashCity reconstructed a colored mesh from **5,621 calibrated images in 4.67 s** on one GeForce RTX 5090. The [recorded run](results.json) achieved **81.64% mesh F1**. With a fixed sample count, [the same mesh scored 81.44%](README.md#surface-quality). The [timer](../docs/engine.md#matrixcity-aerial-in-467-seconds) covers process launch through PLY export and exit. Camera estimation and scoring are separate.
+FlashCity reconstructed a colored mesh from **5,621 calibrated images in 4.79 s** on one GeForce RTX 5090. The [recorded run](results.json) achieved **81.55% mesh F1**. With a fixed sample count, [the same mesh scored 81.37%](README.md#surface-quality). The [timer](../docs/engine.md#matrixcity-aerial) covers process launch through PLY export and exit. Camera estimation and scoring are separate.
 
 The comparisons below draw on papers, preprints and public implementations available as of 31 December 2026.
 
@@ -16,7 +16,7 @@ The [homepage](../README.md#results) pairs a time with an F1 score only when bot
 
 | Report | Hardware | Scope |
 |:---|:---|:---|
-| [FlashCity records](results.json) | 1 × RTX 5090 | Fresh process, including image decoding, reconstruction and colored PLY export |
+| [FlashCity records](results.json) | 1 × RTX 5090 | Median of three processes including image decoding, reconstruction and colored PLY export |
 | [MetroGS supplement, Tables 1–2](https://openaccess.thecvf.com/content/CVPR2026/supplemental/Chen_MetroGS_Efficient_and_CVPR_2026_supplemental.pdf#page=1) | 4 × RTX 3090 | Training on three GauU-Scene captures and MatrixCity Aerial, including the CityGS-X Aerial comparison |
 | [CityGaussianV2, Table 4](https://dekuliutesla.github.io/CityGaussianV2/static/paper/CityGaussianV2.pdf#page=16) | 8 × A100 | Training for CityGaussianV2 and CityGaussian on all five scenes |
 | [UrbanGS, Tables 2 and E](https://openreview.net/pdf?id=L3utaw6SD9#page=20) | 8 × RTX A5000 | Russian Building training, 8 blocks on 8 GPUs |
@@ -47,8 +47,8 @@ The expanded table uses [TwinScape-GS Tables 1–2](https://arxiv.org/pdf/2611.3
 |:---|:---|---:|:---|:---|---:|:---|
 | [FlashMVS](https://github.com/mixcafer/FlashMVS/tree/1883a6ac019c8d736dee3cbe289f01d10b48b110#benchmarks) | Mip-NeRF 360 · 4 scenes | 240–311 | 780 × 520 | RTX 5090 | 1.064–1.204 s, fresh process | Point cloud and depth maps |
 | [WishMVS](https://github.com/weiyixue999/WishMVS/tree/77ecd109cc488742a0f475182fc26c520a0d4a34#warm-mvs-time) | Mip-NeRF 360 · 9 scenes | 125–311 | 512 px long edge | RTX 4090 | 0.809 s, warm mean | Point cloud |
-| [FlashCity](results.json) | GauU-Scene · 3 scenes | 500–958 | 1600 × 1064–1065 | RTX 5090 | 1.400–2.281 s, fresh process | Colored mesh |
-| [FlashCity](results.json) | MatrixCity · 2 scenes | 4,075–5,621 | 1000 × 1000 or 1600 × 900 | RTX 5090 | 3.014–4.667 s, fresh process | Colored mesh |
+| [FlashCity](results.json) | GauU-Scene · 3 scenes | 500–958 | 1600 × 1064–1065 | RTX 5090 | 1.543–2.567 s, median | Colored mesh |
+| [FlashCity](results.json) | MatrixCity · 2 scenes | 4,075–5,621 | 1000 × 1000 or 1600 × 900 | RTX 5090 | 2.405–4.792 s, median | Colored mesh |
 
 The first two rows come from the authors’ linked reports. We did not rerun either project on the five FlashCity inputs. Workloads, output formats, hardware and timing boundaries differ, so these numbers do not establish a speed ranking. Input dimensions also differ from the internal matching resolution.
 
@@ -65,12 +65,12 @@ The first two rows come from the authors’ linked reports. We did not rerun eit
 
 ## Same inputs, two FlashCity revisions
 
-The following comparison holds the selected images, GPU model and evaluation protocol fixed. Both revisions export a colored PLY. Times are individual archived process measurements and can vary with cache state and system load.
+The following comparison holds the selected images, GPU model and evaluation protocol fixed. Both revisions export a colored PLY. The earlier engine uses individual archived times. FlashCity uses the median of three fresh processes per scene.
 
 | GauU-Scene | Earlier engine | FlashCity | Earlier mesh F1 | FlashCity mesh F1 |
 |:---|---:|---:|---:|---:|
-| Russian Building | 1.588 s | **1.400 s** | 66.59% | **74.35%** |
-| Modern Building | 1.982 s | **1.676 s** | 58.61% | **71.73%** |
-| Residence | 2.936 s | **2.281 s** | 61.95% | **75.21%** |
+| Russian Building | 1.588 s | **1.543 s** | 66.59% | **74.33%** |
+| Modern Building | 1.982 s | **1.957 s** | 58.61% | **71.73%** |
+| Residence | 2.936 s | **2.567 s** | 61.95% | **75.21%** |
 
-The new meshes contain more triangles, which increases the native sampling budget. With the same sample count per scene, F1 moves from 64.65% to 70.59%, 57.86% to 67.62% and 61.49% to 71.48%, respectively. See the [evaluation details](README.md) and [mesh hashes](results.json).
+The new meshes contain more triangles, which increases the native sampling budget. With the same sample count per scene, F1 moves from 64.65% to 70.59%, 57.86% to 67.61% and 61.49% to 71.49%, respectively. See the [evaluation details](README.md) and [mesh hashes](results.json).
