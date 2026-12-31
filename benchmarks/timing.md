@@ -12,7 +12,34 @@ The comparisons below draw on papers, preprints and public implementations avail
 
 ## City-scale meshes
 
-The [homepage](../README.md#results) pairs a time with an F1 score only when both appear in the same experiment. Standalone percentages are mesh F1. The image counts are FlashCity inputs. The other columns use the authors’ published measurements, with their own splits, image sizes and training budgets. We did not time the other methods locally.
+Each entry pairs **time · mesh F1** when the source reports both for the same run. FlashCity times cover the full reconstruction process, including mesh export. The other methods report training time. Image counts refer to FlashCity inputs.
+
+| Scene | Images | [FlashCity](results.json) | [MetroGS](https://openaccess.thecvf.com/content/CVPR2026/supplemental/Chen_MetroGS_Efficient_and_CVPR_2026_supplemental.pdf#page=1) | [CityGaussianV2](https://dekuliutesla.github.io/CityGaussianV2/static/paper/CityGaussianV2.pdf#page=16) |
+|:---|---:|---:|---:|---:|
+| Aerial | 5,621 | 4.67 s · 81.64% | 415 min · 67.7% | 181 min · 49.2% |
+| Street | 4,075 | 3.01 s · 77.56% | — · [60.7%](https://arxiv.org/pdf/2511.19172#page=6) | 149 min · 49.9% |
+| Russian Building | 500 | 1.40 s · 74.35% | 106 min · 58.5% | 177 min · 53.7% |
+| Modern Building | 633 | 1.68 s · 71.73% | 149 min · 52.4% | 185 min · 48.9% |
+| Residence | 958 | 2.28 s · 75.21% | 156 min · 49.4% | 181 min · 46.5% |
+
+### Additional methods
+
+| Method | Aerial | Street | Russian Building | Modern Building | Residence |
+|:---|---:|---:|---:|---:|---:|
+| [FlashCity](results.json) | 4.67 s · 81.64% | 3.01 s · 77.56% | 1.40 s · 74.35% | 1.68 s · 71.73% | 2.28 s · 75.21% |
+| [CityGaussian](https://arxiv.org/abs/2404.01133) | 217 min · 45.9% | 163 min · 39.8% | 209 min · 45.5% | 215 min · 46.2% | 235 min · 45.3% |
+| [CityGS-X](https://arxiv.org/abs/2503.23044) | 716 min · 58.2% | OOM | 54.2% | 48.7% | 45.6% |
+| [UrbanGS](https://arxiv.org/abs/2602.02089) | — | — | 122 min · 54.6% | 50.3% | 49.3% |
+| [TwinScape-GS](https://arxiv.org/abs/2611.39665) | 72.3% | 68.1% | 59.8% | 53.1% | 50.1% |
+| [2DGS](https://arxiv.org/abs/2403.17888) | 27.0% | 44.3% | 53.1% | 48.5% | 45.8% |
+| [GOF](https://arxiv.org/abs/2404.10772) | Failed | 30.0% | 33.0% | 38.2% | 41.1% |
+| [SuGaR](https://arxiv.org/abs/2311.12775) | 16.9% | 7.1% | 41.7% | 32.9% | 38.4% |
+
+A standalone percentage gives mesh F1. A dash marks a missing measurement. OOM indicates that the run exceeded GPU memory.
+
+### Hardware and timing
+
+We took the other methods’ results from the linked publications. Each study used its own hardware, image sizes, data splits and training budget.
 
 | Report | Hardware | Scope |
 |:---|:---|:---|
@@ -25,7 +52,7 @@ FlashCity starts from calibrated images. Its [evaluation](README.md#surface-qual
 
 ### Where the numbers differ
 
-The [MetroGS efficiency study](https://arxiv.org/pdf/2511.19172#page=13) also ran CityGaussianV2 on the same four RTX 3090 GPUs. Its full-run rows below complement the original eight-A100 results on the homepage. The study also reports shorter intermediate runs at 30,000 iterations. We use the completed runs.
+The [MetroGS efficiency study](https://arxiv.org/pdf/2511.19172#page=13) also ran CityGaussianV2 on the same four RTX 3090 GPUs. The table below gives those results alongside MetroGS. The [first table](#city-scale-meshes) uses the original CityGaussianV2 measurements on eight A100 GPUs. The study also reports shorter intermediate runs at 30,000 iterations. We use the completed runs.
 
 | GauU-Scene | MetroGS training · F1 | CityGaussianV2 training · F1 |
 |:---|---:|---:|
@@ -35,7 +62,7 @@ The [MetroGS efficiency study](https://arxiv.org/pdf/2511.19172#page=13) also ra
 
 For Street, [MetroGS Table 2](https://arxiv.org/pdf/2511.19172#page=6) reports 60.7% F1. We found no paired Street time in its efficiency tables. [TwinScape-GS Tables 1–2](https://arxiv.org/pdf/2611.39665#page=6) report 66.2% for MetroGS on Street and 55.6% and 50.3% for CityGaussianV2 on Aerial and Street. These are separate evaluations. We keep each score with its source and mark missing times explicitly in the main table.
 
-The expanded table uses [TwinScape-GS Tables 1–2](https://arxiv.org/pdf/2611.39665#page=6) for TwinScape-GS, SuGaR, GOF, 2DGS, the CityGS-X GauU-Scene scores and its Street memory failure. [UrbanGS Table 2](https://arxiv.org/abs/2602.02089) supplies the other two UrbanGS scores. Its two missing MatrixCity cells mean that those data are absent from the cited comparison.
+The [additional methods table](#additional-methods) uses [TwinScape-GS Tables 1–2](https://arxiv.org/pdf/2611.39665#page=6) for TwinScape-GS, SuGaR, GOF, 2DGS, the CityGS-X GauU-Scene scores and its Street memory failure. [UrbanGS Table 2](https://arxiv.org/abs/2602.02089) supplies the other two UrbanGS scores. Its two missing MatrixCity cells mean that those data are absent from the cited comparison.
 
 ## Point clouds on Mip-NeRF 360
 
