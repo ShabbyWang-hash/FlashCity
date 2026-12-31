@@ -1,12 +1,8 @@
 <h1 align="center">FlashCity</h1>
 
 <p align="center">
-  <strong>Reconstructing Accurate City-Scale Surfaces in Seconds on a Single Consumer GPU</strong>
-</p>
-
-<p align="center">
-  To our knowledge, FlashCity is the first framework to reconstruct MatrixCity Aerial<br>
-  with <a href="benchmarks/timing.md#matrixcity-aerial"><strong>over 80% mesh F1 in under 5 seconds</strong></a> on a single consumer GPU.
+  To our knowledge, FlashCity is the <a href="benchmarks/timing.md#matrixcity-aerial"><strong>first framework</strong></a> to turn thousands of calibrated photos<br>
+  into <strong>accurate city-scale meshes in seconds</strong> on a single consumer GPU.
 </p>
 
 <p align="center">
