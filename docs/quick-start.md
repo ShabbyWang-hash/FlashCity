@@ -78,9 +78,11 @@ python3 benchmarks/run.py modern /data/modern out/modern --binary "$gauu" --chec
 python3 benchmarks/run.py residence /data/residence out/residence --binary "$gauu" --check
 ```
 
-The prepared MatrixCity inputs contain the training camera poses with no sparse observations. The accelerated reader expects the original non-interlaced 8-bit RGBA PNG layout. Re-encoded images, different camera models or changed image ordering can affect the results.
+The GauU-Scene benchmarks use sparse observations and the corresponding original `points3D.bin`. The prepared MatrixCity inputs contain the training camera poses with no sparse observations. The accelerated reader expects the original non-interlaced 8-bit RGBA PNG layout. Re-encoded images, different camera models or changed image ordering can affect the results.
 
-Omit `--binary` to test the current source with a recorded recipe. The runner prints SHA-256 comparisons after timing. `--inspect` checks only the selected view list. `--check` returns a failure on a mismatch. View-list hashes cover the list of names, not the photo bytes. A mesh mismatch requires fresh evaluation before assigning it a score. The datasets, reference geometry and external scoring tools are separate from this release.
+Omit `--binary` to test the current source with a recorded recipe. The runner prints SHA-256 comparisons after timing. `--inspect` stops after building the graph and checking the view list. `--check` also verifies the archived camera-file hashes before launch and returns a failure on a mismatch. Photo bytes are outside these checks. A mesh mismatch requires fresh evaluation before assigning it a score. The datasets, reference geometry and external scoring tools are separate from this release.
+
+After a run, [inspect the stage timings](engine.md) or [render a drone animation](../gallery/).
 
 ## Host tests
 

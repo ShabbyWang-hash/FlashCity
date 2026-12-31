@@ -27,7 +27,7 @@ def main():
     parser.add_argument("--binary", type=Path, default=ROOT / "build" / "flashcity")
     parser.add_argument("--inspect", action="store_true", help="Check the view graph without CUDA")
     parser.add_argument("--images", help="Override the image directory relative to the input root")
-    parser.add_argument("--check", action="store_true", help="Fail if a mesh or view-list digest differs")
+    parser.add_argument("--check", action="store_true", help="Check camera files and fail on a digest mismatch")
     args = parser.parse_args()
     if args.output.exists():
         parser.error("Choose a new output directory")
@@ -48,6 +48,12 @@ def main():
     for name in ("sparse/0/cameras.bin", "sparse/0/images.bin", folder):
         if not (args.input / name).exists():
             parser.error(f"Missing input {args.input / name}")
+    if args.check:
+        for filename, wanted in expected["calibration_sha256"].items():
+            camera = args.input / "sparse" / "0" / filename
+            if not camera.is_file() or digest(camera) != wanted:
+                parser.error(f"{camera} differs from the recorded calibration. "
+                             "Omit --check to run with different input files.")
     if args.inspect:
         options.append("--inspect")
     cmd = [str(args.binary.resolve()), "--input", str(args.input.resolve()),

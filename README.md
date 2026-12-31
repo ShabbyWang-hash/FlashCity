@@ -17,15 +17,32 @@ FlashCity builds a colored 3D mesh directly from photos and camera poses. It run
 | Aerial | 5,621 × 1600 × 900 | **4.67 s** | 38,977,245 | **81.64%** |
 | Street | 4,075 × 1000 × 1000 | **3.01 s** | 7,880,503 | **77.56%** |
 
-Times cover process launch through colored mesh export. Camera estimation, evaluation and rendering are separate. Each animation uses the scored mesh with display lighting and antialiasing. F1 uses each dataset’s own distance thresholds and native sampling budget.
+## GauU-Scene
 
-The table reports [archived benchmark builds](benchmarks/README.md#source-versions). The current CUDA source has newer changes and produces different mesh hashes on MatrixCity.
+Three real drone captures, reconstructed with [one shared configuration](configs/gauu.json).
+
+| Russian Building | Modern Building | Residence |
+|:---:|:---:|:---:|
+| [![A campus beside a lake](docs/russian.webp)](docs/russian.webp) | [![Courtyard and stepped rooftops](docs/modern.webp)](docs/modern.webp) | [![A cluster of residential towers](docs/residence.webp)](docs/residence.webp) |
+| **500 views · 1.40 s** | **633 views · 1.68 s** | **958 views · 2.28 s** |
+
+| Scene | Input images | Time | Triangles | Mesh F1 |
+|:---|---:|---:|---:|---:|
+| Russian Building | 500 × 1600 × 1064 | **1.40 s** | 49,733,101 | **74.35%** |
+| Modern Building | 633 × 1600 × 1065 | **1.68 s** | 62,159,765 | **71.73%** |
+| Residence | 958 × 1600 × 1065 | **2.28 s** | 67,120,401 | **75.21%** |
+
+Times cover process launch through colored mesh export. Camera estimation, evaluation and rendering are separate. F1 uses each dataset’s own distance thresholds and native sampling budget. The [drone animations](gallery/) use the scored meshes with display lighting and antialiasing.
+
+The tables report [archived benchmark builds](benchmarks/README.md#source-versions). The current CUDA source produces different mesh hashes on MatrixCity. Use the linked source snapshots to replay the scored versions.
 
 ## How it works
 
 - [View selection](src/scene.cpp) uses camera geometry to choose a small set of overlapping source images for each view.
 - [CUDA stereo](src/match.cu) propagates depth and plane hypotheses across an image pyramid. Cross-view checks filter inconsistent matches before [sparse surface fusion](src/fuse.cu).
-- [The image pipeline](src/main.cu) overlaps decoding with camera processing. The benchmark builds use batched GPU decoding for [PNG](src/png_batch.cu) or [JPEG](src/jpeg.hpp) and parallel writes for the [colored mesh](src/mesh.cu).
+- [The image pipeline](src/main.cu) overlaps decoding with camera processing. The benchmark builds use batched GPU decoding for [PNG](src/png_batch.cu) or [JPEG](src/jpeg.hpp) and parallel writes for the [colored mesh](src/output.cuh).
+
+[How FlashCity overlaps work and where the time goes](docs/engine.md)
 
 ## Run FlashCity
 
