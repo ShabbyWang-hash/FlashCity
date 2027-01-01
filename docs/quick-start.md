@@ -109,9 +109,18 @@ python3 benchmarks/run.py residence /data/residence out/residence-new --pipeline
 
 For the [earlier results](../benchmarks/README.md#earlier-results), append `--pipeline recorded` to a reconstruction command above and choose a fresh output folder. This verifies and builds the source archive for the dataset under `build/replay/`. The runner checks the mesh against the [archived hashes](../benchmarks/archived-results.json).
 
+### Original MatrixCity Aerial demo
+
+The [original flyover](https://github.com/ShabbyWang-hash/FlashCity/blob/3a59ba83b16ddeb86999871c5d538ebdd63342c5/docs/flashcity.webp) shows the mesh from the [4.67 s run](../benchmarks/README.md#earlier-results) with 38,977,245 triangles and 81.64% mesh F1.
+
+After [preparing the Aerial images and cameras](#matrixcity), run the following command from the repository root. The runner builds the archived MatrixCity source automatically.
+
 ```bash
+export NVCOMP_ROOT=/path/to/nvcomp
 python3 benchmarks/run.py aerial prepared/aerial out/aerial-archive --pipeline recorded --check-images
 ```
+
+Open `out/aerial-archive/mesh.ply`. A `MATCH` on the `mesh.ply` line confirms that the file is byte-for-byte identical to the demo mesh.
 
 ## Host tests
 

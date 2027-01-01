@@ -22,7 +22,7 @@
 
 <p align="center">
   <img src="docs/flashcity.webp" width="100%" alt="A flight over the reconstructed MatrixCity skyline, switching between vertex colors and shaded geometry"><br>
-  <sub>MatrixCity Aerial &nbsp;·&nbsp; <a href="docs/aerial.jpg">Full resolution</a> &nbsp;·&nbsp; <a href="docs/engine.md#matrixcity-aerial">Stage timings</a></sub>
+  <sub>MatrixCity Aerial &nbsp;·&nbsp; <a href="docs/aerial.jpg">Full resolution</a> &nbsp;·&nbsp; <a href="docs/engine.md#matrixcity-aerial">Stage timings</a> &nbsp;·&nbsp; <a href="docs/quick-start.md#original-matrixcity-aerial-demo">Original demo mesh</a></sub>
 </p>
 
 ## Drone flyovers
